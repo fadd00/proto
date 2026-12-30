@@ -8,7 +8,7 @@ window.WU_CONFIG = {
    * at https://clarity.microsoft.com (e.g. "p9x8k2m4qr").
    * You can also set it live via /testing-hub.html or ?clarity=YOUR_ID
    */
-  CLARITY_PROJECT_ID: '',
+  CLARITY_PROJECT_ID: '10175k2zul7',
   APP_VERSION: 'ucp3-hifi-v1.0',
   INSTITUTION: 'Westbridge University (WU)',
   ROLE: 'Ketua Prodi',
@@ -30,7 +30,7 @@ window.WU_CONFIG = {
 
     if (!projectId) return;
     if (window.location.protocol === 'file:') {
-      console.info('[WU Clarity] Deploy over HTTPS (Vercel/GitHub Pages/Netlify) so Clarity can record sessions.');
+      console.info('[WU Clarity] Deploy over HTTPS so Clarity can record sessions.');
       return;
     }
 
@@ -49,11 +49,17 @@ window.WU_CONFIG = {
 
     window.WU_CLARITY_ACTIVE = true;
 
-    const screenId = document.body?.dataset?.screen || window.location.pathname;
-    if (typeof window.clarity === 'function') {
+    const tagClarityContext = () => {
+      if (typeof window.clarity !== 'function') return;
+      const screenId = document.body?.dataset?.screen || window.location.pathname;
       window.clarity('set', 'screen', screenId);
       const tester = localStorage.getItem('wu_current_tester');
       if (tester) window.clarity('set', 'tester', tester);
+    };
+    if (document.body) {
+      tagClarityContext();
+    } else {
+      document.addEventListener('DOMContentLoaded', tagClarityContext, { once: true });
     }
   } catch (err) {
     console.warn('[WU Clarity] Init skipped:', err);
