@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sebaran Negara Partner — Kepala Lembaga WU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=3">
+  <link rel="stylesheet" href="css/components.css?v=3">
+  <link rel="stylesheet" href="css/lk.css?v=3">
+  <script src="js/config.js?v=3"></script>
+</head>
+<body data-screen="LK05.1">
+  <div class="app-shell">
+    <div id="wu-sidebar-mount"></div>
+
+    <main class="main-content">
+      <div class="page-container">
+        <header class="page-header page-header--row">
+          <div class="page-header__left">
+            <h1 class="page-title">Sebaran Negara Partner</h1>
+            <p class="page-subtitle">Pemetaan jangkauan geografis kemitraan internasional dan identifikasi negara sasaran potensial.</p>
+          </div>
+          <div>
+            <label for="lk05-periode" class="visually-hidden">Pilih Tahun Akademik</label>
+            <select id="lk05-periode" class="form-select header-period-select tabular-nums">
+              <option value="2026/2027">T.A.: 2026/2027</option>
+              <option value="2025/2026">T.A.: 2025/2026</option>
+              <option value="2024/2025">T.A.: 2024/2025</option>
+            </select>
+          </div>
+        </header>
+
+        <!-- Filter Bar -->
+        <search class="filter-card" aria-label="Pencarian dan penyaringan negara sasaran">
+          <form id="lk05-filter-form" class="filter-row" novalidate>
+            <div class="filter-field filter-field--search">
+              <label for="lk05-search" class="visually-hidden">Cari negara sasaran</label>
+              <div class="input-search-wrap">
+                <span class="input-search-wrap__icon" id="lk05-search-icon"></span>
+                <input
+                  type="search"
+                  id="lk05-search"
+                  class="form-input form-input--search"
+                  placeholder="Cari negara sasaran..."
+                  autocomplete="off"
+                >
+              </div>
+            </div>
+            <div class="filter-field filter-field--wide">
+              <label for="lk05-status" class="visually-hidden">Filter Status Jangkauan</label>
+              <select id="lk05-status" class="form-select">
+                <option value="">Status: Semua Negara</option>
+                <option value="Terjangkau">Terjangkau</option>
+                <option value="Belum Terjangkau">Belum Terjangkau</option>
+              </select>
+            </div>
+            <button type="button" id="lk05-reset" class="btn btn--outline">
+              <span id="lk05-reset-icon"></span>
+              <span>Reset Filter</span>
+            </button>
+          </form>
+        </search>
+
+        <!-- Country Table -->
+        <section class="table-card" aria-labelledby="lk05-caption">
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="lk05-caption">
+            <table class="data-table">
+              <caption id="lk05-caption" class="visually-hidden">Tabel sebaran negara sasaran kemitraan WU</caption>
+              <thead>
+                <tr>
+                  <th scope="col" style="width:28%;">Nama Negara Sasaran</th>
+                  <th scope="col" style="width:22%;">Status Jangkauan</th>
+                  <th scope="col" style="width:18%;">Jumlah Partner</th>
+                  <th scope="col" style="width:18%;">Jumlah Kegiatan</th>
+                  <th scope="col" class="data-table__actions-col" style="width:14%;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="lk05-tbody"></tbody>
+            </table>
+          </div>
+          <div id="lk05-empty" hidden></div>
+        </section>
+
+        <footer id="lk05-pagination" class="pagination-bar"></footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- LK05.2 Side Drawer Detail Negara -->
+  <dialog id="lk05-drawer" class="side-drawer" closedby="any" aria-labelledby="lk05-drawer-title">
+    <div class="side-drawer__header">
+      <div>
+        <div class="page-header__title-row" style="gap:10px;">
+          <h1 id="lk05-drawer-title" class="side-drawer__title"></h1>
+          <span id="lk05-drawer-pill"></span>
+        </div>
+        <p class="lk-drawer-subtitle tabular-nums" id="lk05-drawer-subtitle"></p>
+      </div>
+      <button type="button" id="lk05-drawer-close" class="icon-close-btn" aria-label="Tutup rincian negara" autofocus></button>
+    </div>
+    <div class="side-drawer__body" id="lk05-drawer-body"></div>
+  </dialog>
+
+  <script src="js/icons.js?v=3"></script>
+  <script src="js/common.js?v=3"></script>
+  <script src="js/lk-sidebar.js?v=3"></script>
+  <script src="js/lk-data.js?v=3"></script>
+  <script src="js/tracker.js?v=3"></script>
+  <script src="js/lk05.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K03.2 - Matriks Perbandingan Partner</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #111111;
+      background-color: #FFFFFF;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+</head>
+<body class="bg-white min-h-screen text-[#111111] flex flex-row">
+
+  <!-- PERSISTENT LEFT VERTICAL SIDEBAR -->
+  <aside class="w-[240px] min-h-screen bg-[#F5F5F5] border-r border-[#CCCCCC] flex flex-col flex-shrink-0">
+    <!-- Top Identity Block -->
+    <div class="p-6 border-b border-[#CCCCCC]">
+      <h1 class="text-base font-bold leading-tight text-[#111111]">Sistem Internasionalisasi WU</h1>
+      <p class="text-xs text-[#555555] mt-1">Westbridge University</p>
+      <div class="mt-3">
+        <span class="inline-block px-2.5 py-1 text-xs font-medium text-[#111111] border border-[#CCCCCC] rounded bg-white">
+          Ketua Prodi
+        </span>
+      </div>
+    </div>
+
+    <!-- Navigation Menu Items -->
+    <nav class="flex-1 py-4">
+      <ul class="space-y-1">
+        <li>
+          <a href="#" class="flex items-center px-6 py-3 text-sm text-[#555555] hover:bg-[#EAEAEA] transition-colors">
+            Daftar MoU
+          </a>
+        </li>
+        <li>
+          <a href="#" class="flex items-center px-6 py-3 text-sm text-[#555555] hover:bg-[#EAEAEA] transition-colors">
+            Kegiatan Kerja Sama
+          </a>
+        </li>
+        <li>
+          <!-- Active State -->
+          <a href="#" class="flex items-center px-6 py-3 text-sm font-bold text-[#111111] bg-[#E5E5E5] border-l-[3px] border-[#111111]">
+            Eksplorasi Partner
+          </a>
+        </li>
+        <li>
+          <a href="#" class="flex items-center px-6 py-3 text-sm text-[#555555] hover:bg-[#EAEAEA] transition-colors">
+            Laporan Prodi Saya
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="flex-1 bg-white p-8 overflow-y-auto">
+    
+    <!-- Top Navigation & Header Row -->
+    <div class="flex items-start justify-between pb-6">
+      <div>
+        <a href="#" class="text-sm font-normal text-[#111111] underline hover:text-[#555555] inline-flex items-center gap-1 mb-2">
+          &larr; Kembali ke Hasil Pencarian
+        </a>
+        <h2 class="text-2xl font-bold text-[#111111] tracking-tight">Matriks Perbandingan Partner</h2>
+        <p class="text-sm text-[#555555] mt-1">
+          Perbandingan berdampingan 3 partner terpilih pada 6 atribut evaluasi kerja sama.
+        </p>
+      </div>
+
+      <div>
+        <button type="button" class="px-4 py-2 border border-[#111111] rounded text-sm font-medium text-[#111111] bg-white hover:bg-[#F5F5F5] transition-colors">
+          + Tambah Partner
+        </button>
+      </div>
+    </div>
+
+    <!-- SIDE-BY-SIDE COMPARISON MATRIX TABLE -->
+    <div class="border border-[#CCCCCC] rounded overflow-hidden">
+      <table class="w-full border-collapse text-left">
+        <thead>
+          <tr class="border-b border-[#CCCCCC]">
+            <!-- Col 1 Header -->
+            <th class="w-[22%] bg-[#F5F5F5] p-4 text-xs font-bold uppercase tracking-wider text-[#555555] border-r border-[#CCCCCC]">
+              ATRIBUT PEMBANDING
+            </th>
+            <!-- Col 2 Header -->
+            <th class="w-[26%] bg-white p-4 border-r border-[#CCCCCC] align-top">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-base font-bold text-[#111111] leading-snug">Nanyang Technological University</span>
+                <button type="button" aria-label="Hapus partner" class="text-lg font-bold text-[#555555] hover:text-[#111111] leading-none px-1">
+                  &times;
+                </button>
+              </div>
+            </th>
+            <!-- Col 3 Header -->
+            <th class="w-[26%] bg-white p-4 border-r border-[#CCCCCC] align-top">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-base font-bold text-[#111111] leading-snug">Kyoto University</span>
+                <button type="button" aria-label="Hapus partner" class="text-lg font-bold text-[#555555] hover:text-[#111111] leading-none px-1">
+                  &times;
+                </button>
+              </div>
+            </th>
+            <!-- Col 4 Header -->
+            <th class="w-[26%] bg-white p-4 align-top">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-base font-bold text-[#111111] leading-snug">Technical University of Munich</span>
+                <button type="button" aria-label="Hapus partner" class="text-lg font-bold text-[#555555] hover:text-[#111111] leading-none px-1">
+                  &times;
+                </button>
+              </div>
+            </th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#CCCCCC] text-sm">
+          
+          <!-- ROW 1: Negara -->
+          <tr>
+            <td class="bg-[#F5F5F5] p-4 font-bold text-[#111111] border-r border-[#CCCCCC] align-middle">
+              Negara
+            </td>
+            <td class="p-4 bg-white border-r border-[#CCCCCC] text-[#111111] align-middle">
+              Singapura
+            </td>
+            <td class="p-4 bg-white border-r border-[#CCCCCC] text-[#111111] align-middle">
+              Jepang
+            </td>
+            <td class="p-4 bg-white text-[#111111] align-middle">
+              Jerman
+            </td>
+          </tr>
+
+          <!-- ROW 2: Bidang Kerja Sama -->
+          <tr>
+            <td class="bg-[#F5F5F5] p-4 font-bold text-[#111111] border-r border-[#CCCCCC] align-middle">
+              Bidang Kerja Sama
+            </td>
+            <td class="p-4 bg-white border-r border-[#CCCCCC] align-middle">
+              <div class="flex flex-wrap gap-2">
+                <span class="inline-block px-2.5 py-1 text-xs border border-[#CCCCCC] rounded text-[#111111] bg-white">
+                  Teknologi Informasi
+                </span>
+                <span class="inline-block px-2.5 py-1 text-xs border border-[#CCCCCC] rounded text-[#111111] bg-white">
+                  Teknik
+                </span>
+              </div>
+            </td>
+            <td class="p-4 bg-white border-r border-[#CCCCCC] align-middle">
+              <div class="flex flex-wrap gap-2">
+                <span class="inline-block px-2.5 py-1 text-xs border border-[#CCCCCC] rounded text-[#111111] bg-white">
+                  Teknologi Informasi
+                </span>
+                <span class="inline-block px-2.5 py-1 text-xs border border-[#CCCCCC] rounded text-[#111111] bg-white">
+                  Sains
+                </span>
+                <span class="inline-block px-2.5 py-1 text-xs border border-[#CCCCCC] rounded text-[#111111] bg-white">
+                  Teknik
+                </span>
+              </div>
+            </td>
+            <td class="p-4 bg-white align-middle">
+              <div class="flex flex-wrap gap-2">
+                <span class="inline-block px-2.5 py-1 text-xs border border-[#CCCCCC] rounded text-[#111111] bg-white">
+                  Teknik
+                </span>
+                <span class="inline-block px-2.5 py-1 text-xs border border-[#CCCCCC] rounded text-[#111111] bg-white">
+                  Teknologi Informasi
+                </span>
+              </div>
+            </td>
+          </tr>
+
+          <!-- ROW 3: Status Masa Berlaku MoU -->
+          <tr>
+            <td class="bg-[#F5F5F5] p-4 font-bold text-[#111111] border-r border-[#CCCCCC] align-middle">
+              Status Masa Berlaku MoU
+            </td>
+            <td class="p-4 bg-white border-r border-[#CCCCCC] align-middle">
+              <div class="space-y-1">
+                <span class="inline-block px-2.5 py-0.5 text-xs font-semibold rounded bg-[#222222] text-white">
+                  Aktif
+                </span>
+                <div class="text-xs text-[#555555]">
+                  Berlaku s.d. 14/08/2028
+                </div>
+              </div>
+            </td>
+            <td class="p-4 bg-white border-r border-[#CCCCCC] align-middle">
+              <div class="space-y-1">
+                <span class="inline-block px-2.5 py-0.5 text-xs font-semibold rounded bg-[#222222] text-white">
+                  Aktif
+                </span>
+                <div class="text-xs text-[#555555]">
+                  Berlaku s.d. 28/02/2029
+                </div>
+              </div>
+            </td>
+            <td class="p-4 bg-white align-middle">
+              <div class="space-y-1">
+                <span class="inline-block px-2.5 py-0.5 text-xs font-semibold rounded bg-white border border-[#888888] text-[#555555]">
+                  Berakhir
+                </span>
+                <div class="text-xs text-[#555555]">
+                  Berakhir 31/08/2024
+                </div>
+              </div>
+            </td>
+          </tr>
+
+          <!-- ROW 4: Jumlah Kegiatan Sebelumnya (Published) -->
+          <tr>
+            <td class="bg-[#F5F5F5] p-4 font-bold text-[#111111] border-r border-[#CCCCCC] align-middle">
+              Jumlah Kegiatan Sebelumnya (Published)
+            </td>
+            <td class="p-4 bg-white border-r border-[#CCCCCC] text-[#111111] align-middle font-bold text-base">
+              4 Kegiatan
+            </td>
+            <td class="p-4 bg-white border-r border-[#CCCCCC] text-[#111111] align-middle font-bold text-base">
+              3 Kegiatan
+            </td>
+            <td class="p-4 bg-white text-[#111111] align-middle font-bold text-base">
+              2 Kegiatan
+            </td>
+          </tr>
+
+          <!-- ROW 5: Jenis Kegiatan yang Pernah Dilakukan -->
+          <tr>
+            <td class="bg-[#F5F5F5] p-4 font-bold text-[#111111] border-r border-[#CCCCCC] align-top">
+              Jenis Kegiatan yang Pernah Dilakukan
+            </td>
+            <td class="p-4 bg-white border-r border-[#CCCCCC] align-top">
+              <ul class="list-disc list-inside space-y-1 text-sm text-[#111111]">
+                <li>Student Exchange</li>
+                <li>Joint Research</li>
+                <li>Short Course / Summer Program</li>
+              </ul>
+            </td>
+            <td class="p-4 bg-white border-r border-[#CCCCCC] align-top">
+              <ul class="list-disc list-inside space-y-1 text-sm text-[#111111]">
+                <li>Guest Lecture</li>
+                <li>Joint Research</li>
+                <li>Joint Publication</li>
+              </ul>
+            </td>
+            <td class="p-4 bg-white align-top">
+              <ul class="list-disc list-inside space-y-1 text-sm text-[#111111]">
+                <li>Lecturer Exchange</li>
+                <li>International Seminar/Conference</li>
+              </ul>
+            </td>
+          </tr>
+
+          <!-- ROW 6: Prodi WU yang Pernah Bekerja Sama -->
+          <tr>
+            <td class="bg-[#F5F5F5] p-4 font-bold text-[#111111] border-r border-[#CCCCCC] align-middle">
+              Prodi WU yang Pernah Bekerja Sama
+            </td>
+            <td class="p-4 bg-white border-r border-[#CCCCCC] text-[#111111] align-middle text-sm">
+              Teknik Informatika, Sistem Informasi, Teknik Industri
+            </td>
+            <td class="p-4 bg-white border-r border-[#CCCCCC] text-[#111111] align-middle text-sm">
+              Arsitektur, Teknik Informatika
+            </td>
+            <td class="p-4 bg-white text-[#111111] align-middle text-sm">
+              Teknik Mesin, Teknik Elektro
+            </td>
+          </tr>
+
+          <!-- BOTTOM ACTION ROW -->
+          <tr class="bg-[#FAFAFA] border-t border-[#CCCCCC]">
+            <td class="bg-[#F5F5F5] p-4 font-bold text-[#111111] border-r border-[#CCCCCC] align-middle">
+              AKSI
+            </td>
+            <td class="p-4 border-r border-[#CCCCCC] align-middle">
+              <button type="button" class="w-full py-2 px-3 border border-[#111111] rounded text-sm font-medium text-[#111111] bg-white hover:bg-[#F0F0F0] transition-colors text-center inline-block">
+                Lihat Rekam Jejak Lengkap &rarr;
+              </button>
+            </td>
+            <td class="p-4 border-r border-[#CCCCCC] align-middle">
+              <button type="button" class="w-full py-2 px-3 border border-[#111111] rounded text-sm font-medium text-[#111111] bg-white hover:bg-[#F0F0F0] transition-colors text-center inline-block">
+                Lihat Rekam Jejak Lengkap &rarr;
+              </button>
+            </td>
+            <td class="p-4 align-middle">
+              <button type="button" class="w-full py-2 px-3 border border-[#111111] rounded text-sm font-medium text-[#111111] bg-white hover:bg-[#F0F0F0] transition-colors text-center inline-block">
+                Lihat Rekam Jejak Lengkap &rarr;
+              </button>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+</body>
+</html>

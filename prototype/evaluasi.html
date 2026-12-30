@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kuesioner Evaluasi SEQ &amp; SUS — UCP 3 Westbridge University</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="js/config.js"></script>
+  <style>
+    .eval-wrap { max-width: 920px; margin: 0 auto; padding: 32px 24px 64px; display: flex; flex-direction: column; gap: 24px; }
+    .scale-row { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--color-neutral-100); }
+    .scale-row:last-child { border-bottom: none; }
+    .scale-radios { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .scale-pill { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 8px; border: 1px solid var(--color-neutral-300); background: #fff; font-weight: 600; cursor: pointer; font-size: 0.875rem; transition: all 120ms ease; }
+    .scale-pill:has(input:checked) { background: var(--color-primary-600); border-color: var(--color-primary-600); color: #fff; }
+    .scale-pill input { position: absolute; opacity: 0; pointer-events: none; }
+    .scale-pill:has(input:focus-visible) { outline: 2px solid var(--color-primary-600); outline-offset: 2px; }
+    .result-banner { background: var(--color-success-50); border: 1px solid var(--color-success-200); color: var(--color-success-800); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+    .score-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .score-box { background: #fff; border: 1px solid var(--color-neutral-200); border-radius: 12px; padding: 14px; text-align: center; }
+    .score-box__val { display: block; font-size: 1.5rem; font-weight: 700; color: var(--color-neutral-900); }
+    .score-box__lbl { font-size: 0.75rem; color: var(--color-neutral-500); }
+    @media (max-width: 760px) {
+      .scale-row { grid-template-columns: 1fr; }
+      .score-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body data-screen="EVAL" data-no-track="1" data-no-hud="1">
+  <main class="eval-wrap">
+    <header class="page-header">
+      <a href="testing-hub.html" class="back-link">← Kembali ke Testing Hub Moderator</a>
+      <h1 class="page-title">Kuesioner Evaluasi Usability (SEQ &amp; SUS)</h1>
+      <p class="page-subtitle">Sistem Informasi Internasionalisasi Westbridge University — Peran Ketua Prodi (K01–K03). Seluruh jawaban tersimpan otomatis ke rekap UCP 3.</p>
+    </header>
+
+    <div id="eval-result" hidden></div>
+
+    <form id="eval-form" style="display:flex;flex-direction:column;gap:24px;">
+      <!-- Identitas Tester -->
+      <section class="section-card">
+        <div class="section-card__header">
+          <h2 class="section-card__title">IDENTITAS PARTISIPAN / EXPERT</h2>
+        </div>
+        <div class="section-card__body">
+          <div class="form-grid form-grid--2">
+            <div class="form-group">
+              <label for="ev-name" class="form-group__label">Nama Lengkap Tester <span class="form-group__req">*</span></label>
+              <input type="text" id="ev-name" class="form-input" required placeholder="Contoh: Dr. Budi Santoso, M.Kom.">
+            </div>
+            <div class="form-group">
+              <label for="ev-role" class="form-group__label">Peran <span class="form-group__req">*</span></label>
+              <select id="ev-role" class="form-select" required>
+                <option value="Dosen TI UMY">Dosen Prodi TI UMY</option>
+                <option value="Instruktur TI UMY">Instruktur Prodi TI UMY</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bagian A: SEQ (1-7) -->
+      <section class="section-card">
+        <div class="section-card__header">
+          <h2 class="section-card__title">BAGIAN A — SINGLE EASE QUESTION (SEQ · SKALA 1–7)</h2>
+          <span class="section-card__meta">1 = Sangat Sulit · 7 = Sangat Mudah</span>
+        </div>
+        <div class="section-card__body" id="seq-container"></div>
+      </section>
+
+      <!-- Bagian B: SUS (1-5) -->
+      <section class="section-card">
+        <div class="section-card__header">
+          <h2 class="section-card__title">BAGIAN B — SYSTEM USABILITY SCALE (SUS · SKALA 1–5)</h2>
+          <span class="section-card__meta">1 = Sangat Tidak Setuju · 5 = Sangat Setuju</span>
+        </div>
+        <div class="section-card__body" id="sus-container"></div>
+      </section>
+
+      <!-- Bagian C: Catatan Kualitatif -->
+      <section class="section-card">
+        <div class="section-card__header">
+          <h2 class="section-card__title">BAGIAN C — SARAN &amp; FEEDBACK KUALITATIF (OPSIONAL)</h2>
+        </div>
+        <div class="section-card__body">
+          <div class="form-group">
+            <label for="ev-notes" class="form-group__label">Komentar terkait pemisahan 3 menu (A0), Side Drawer MoU (A1), Detail 4 Blok (A2), Matriks 2–4 Partner (A3), atau saran perbaikan:</label>
+            <textarea id="ev-notes" class="form-textarea" rows="4" placeholder="Tuliskan masukan atau catatan verbatim hasil wawancara..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <div class="form-footer-actions">
+        <a href="k01.html" class="btn btn--outline">Kembali ke Prototype</a>
+        <button type="submit" class="btn btn--primary">Simpan &amp; Hitung Skor SEQ / SUS</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/tracker.js"></script>
+  <script>
+    (function () {
+      const SEQ_ITEMS = [
+        { key: 'seqT1', label: 'Task 1 (K01 — Menyaring Daftar MoU & memeriksa riwayat prodi di Side Drawer)' },
+        { key: 'seqT2', label: 'Task 2 (K02 — Menemukan referensi kegiatan Published & membedakan Dengan MoU vs Tanpa MoU)' },
+        { key: 'seqT3', label: 'Task 3 (K03 — Memilih 3–4 partner di Floating Tray, membandingkan di Matriks, & membuka Profil Partner)' },
+      ];
+
+      const SUS_ITEMS = [
+        '1. Saya rasa saya akan sering menggunakan sistem ini.',
+        '2. Saya merasa sistem ini terlalu rumit tanpa alasan yang jelas.',
+        '3. Saya merasa sistem ini mudah untuk digunakan.',
+        '4. Saya merasa membutuhkan bantuan orang teknis agar dapat menggunakan sistem ini.',
+        '5. Saya merasa berbagai fitur dalam sistem ini terintegrasi dengan baik.',
+        '6. Saya merasa terlalu banyak ketidakkonsistenan dalam sistem ini.',
+        '7. Saya membayangkan sebagian besar orang akan sangat cepat belajar menggunakan sistem ini.',
+        '8. Saya merasa sistem ini sangat merepotkan/canggung untuk digunakan.',
+        '9. Saya merasa sangat percaya diri saat menggunakan sistem ini.',
+        '10. Saya perlu mempelajari banyak hal terlebih dahulu sebelum bisa menggunakan sistem ini.',
+      ];
+
+      function susGrade(score) {
+        if (score >= 80.3) return 'Grade A (Excellent / Acceptable)';
+        if (score >= 68.0) return 'Grade B–C (Good / Di atas rata-rata)';
+        if (score >= 51.0) return 'Grade D (Marginal — Perlu Perbaikan)';
+        return 'Grade F (Poor — Tidak Layak)';
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const session = WU_TRACKER.getActiveSession(true);
+        document.getElementById('ev-name').value = session.testerName || '';
+        document.getElementById('ev-role').value = session.testerRole || 'Dosen TI UMY';
+        document.getElementById('ev-notes').value = session.notes || '';
+
+        const seqEl = document.getElementById('seq-container');
+        seqEl.innerHTML = SEQ_ITEMS.map((item) => {
+          const existing =
+            item.key === 'seqT1' ? session.tasks.T1.seq : item.key === 'seqT2' ? session.tasks.T2.seq : session.tasks.T3.seq;
+          const pills = [1, 2, 3, 4, 5, 6, 7]
+            .map(
+              (n) => `
+            <label class="scale-pill tabular-nums">
+              <input type="radio" name="${item.key}" value="${n}" ${existing === n ? 'checked' : ''} required>
+              <span>${n}</span>
+            </label>
+          `
+            )
+            .join('');
+          return `
+            <div class="scale-row">
+              <div style="font-weight:500;">${WU_UI.escapeHtml(item.label)}</div>
+              <div class="scale-radios" role="radiogroup" aria-label="${WU_UI.escapeHtml(item.label)}">${pills}</div>
+            </div>
+          `;
+        }).join('');
+
+        const susEl = document.getElementById('sus-container');
+        susEl.innerHTML = SUS_ITEMS.map((text, idx) => {
+          const existing = session.susAnswers ? session.susAnswers[idx] : null;
+          const pills = [1, 2, 3, 4, 5]
+            .map(
+              (n) => `
+            <label class="scale-pill tabular-nums">
+              <input type="radio" name="sus_${idx}" value="${n}" ${existing === n ? 'checked' : ''} required>
+              <span>${n}</span>
+            </label>
+          `
+            )
+            .join('');
+          return `
+            <div class="scale-row">
+              <div>${WU_UI.escapeHtml(text)}</div>
+              <div class="scale-radios" role="radiogroup" aria-label="${WU_UI.escapeHtml(text)}">${pills}</div>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('eval-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          const seqT1 = Number(fd.get('seqT1'));
+          const seqT2 = Number(fd.get('seqT2'));
+          const seqT3 = Number(fd.get('seqT3'));
+          const susAnswers = [];
+          for (let i = 0; i < 10; i++) susAnswers.push(Number(fd.get(`sus_${i}`)));
+
+          const saved = WU_TRACKER.saveEvaluation({
+            testerName: document.getElementById('ev-name').value.trim(),
+            testerRole: document.getElementById('ev-role').value,
+            seqT1,
+            seqT2,
+            seqT3,
+            susAnswers,
+            notes: document.getElementById('ev-notes').value.trim(),
+          });
+
+          const seqAvg = ((seqT1 + seqT2 + seqT3) / 3).toFixed(2);
+          const resEl = document.getElementById('eval-result');
+          resEl.hidden = false;
+          resEl.innerHTML = `
+            <div class="result-banner" role="status">
+              <strong style="font-size:1.05rem;">Evaluasi Tersimpan untuk ${WU_UI.escapeHtml(saved.testerName)} (${WU_UI.escapeHtml(saved.testerRole)})</strong>
+              <div class="score-grid">
+                <div class="score-box"><span class="score-box__val tabular-nums">${seqT1} / 7</span><span class="score-box__lbl">SEQ Task 1 (K01)</span></div>
+                <div class="score-box"><span class="score-box__val tabular-nums">${seqT2} / 7</span><span class="score-box__lbl">SEQ Task 2 (K02)</span></div>
+                <div class="score-box"><span class="score-box__val tabular-nums">${seqT3} / 7</span><span class="score-box__lbl">SEQ Task 3 (K03)</span></div>
+                <div class="score-box"><span class="score-box__val tabular-nums">${saved.susScore}</span><span class="score-box__lbl">SUS · ${susGrade(saved.susScore)}</span></div>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;">
+                <a href="testing-hub.html" class="btn btn--primary btn--sm">Lihat Rekap di Testing Hub</a>
+                <button type="button" id="eval-export-csv" class="btn btn--outline btn--sm">Export CSV Sekarang</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('eval-export-csv').addEventListener('click', () => WU_TRACKER.exportCSV());
+          resEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

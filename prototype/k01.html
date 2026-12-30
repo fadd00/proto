@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar MoU Universitas — Sistem Internasionalisasi WU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=2">
+  <link rel="stylesheet" href="css/components.css?v=2">
+  <script src="js/config.js?v=2"></script>
+</head>
+<body data-screen="K01.1">
+  <div class="app-shell">
+    <div id="wu-sidebar-mount"></div>
+
+    <main class="main-content">
+      <div class="page-container">
+        <!-- Page Header -->
+        <header class="page-header">
+          <h1 class="page-title">Daftar MoU Universitas</h1>
+          <p class="page-subtitle">Daftar dokumen kerja sama (MoU) yang dimiliki Westbridge University.</p>
+        </header>
+
+        <!-- Search & Filter Bar -->
+        <search class="filter-card" aria-label="Pencarian dan penyaringan dokumen MoU">
+          <form id="k01-filter-form" class="filter-row" novalidate>
+            <div class="filter-field filter-field--search">
+              <label for="k01-search" class="visually-hidden">Cari berdasarkan Nama Partner</label>
+              <div class="input-search-wrap">
+                <span class="input-search-wrap__icon" id="k01-search-icon"></span>
+                <input
+                  type="search"
+                  id="k01-search"
+                  name="q"
+                  class="form-input form-input--search"
+                  placeholder="Cari berdasarkan Nama Partner..."
+                  autocomplete="off"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  enterkeyhint="search"
+                  data-track="k01-search"
+                >
+              </div>
+            </div>
+
+            <div class="filter-field">
+              <label for="k01-negara" class="visually-hidden">Filter Negara</label>
+              <select id="k01-negara" name="negara" class="form-select" data-track="k01-filter-negara">
+                <option value="">Semua Negara</option>
+              </select>
+            </div>
+
+            <div class="filter-field filter-field--wide">
+              <label for="k01-ruang-lingkup" class="visually-hidden">Filter Ruang Lingkup Kerja Sama</label>
+              <select id="k01-ruang-lingkup" name="ruangLingkup" class="form-select" data-track="k01-filter-lingkup">
+                <option value="">Semua Ruang Lingkup</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="k01-status" class="visually-hidden">Filter Status Masa Berlaku</label>
+              <select id="k01-status" name="status" class="form-select" data-track="k01-filter-status">
+                <option value="">Semua Status</option>
+                <option value="Aktif">Aktif</option>
+                <option value="Berakhir">Berakhir</option>
+              </select>
+            </div>
+
+            <button type="button" id="k01-reset" class="btn btn--outline" data-track="k01-reset-filter">
+              <span id="k01-reset-icon"></span>
+              <span>Reset Filter</span>
+            </button>
+          </form>
+        </search>
+
+        <!-- Active Filter Chips -->
+        <div id="k01-active-filters" class="active-filters-bar" hidden aria-live="polite"></div>
+
+        <!-- Data Table -->
+        <section class="table-card" aria-labelledby="k01-table-caption">
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="k01-table-caption">
+            <table class="data-table">
+              <caption id="k01-table-caption" class="visually-hidden">Daftar dokumen MoU Westbridge University</caption>
+              <thead>
+                <tr>
+                  <th scope="col" style="width:22%;">Nama Partner</th>
+                  <th scope="col" style="width:11%;">Negara</th>
+                  <th scope="col" style="width:28%;">Ruang Lingkup Kerja Sama</th>
+                  <th scope="col" style="width:11%;">Tanggal Mulai</th>
+                  <th scope="col" style="width:11%;">Tanggal Berakhir</th>
+                  <th scope="col" style="width:10%;">Status Masa Berlaku</th>
+                  <th scope="col" class="data-table__actions-col" style="width:7%;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="k01-tbody"></tbody>
+            </table>
+          </div>
+          <div id="k01-empty" hidden></div>
+        </section>
+
+        <!-- Pagination Footer -->
+        <footer id="k01-pagination" class="pagination-bar"></footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/icons.js?v=2"></script>
+  <script src="js/data.js?v=2"></script>
+  <script src="js/common.js?v=2"></script>
+  <script src="js/sidebar.js?v=2"></script>
+  <script src="js/mou-drawer.js?v=2"></script>
+  <script src="js/tracker.js?v=2"></script>
+  <script src="js/k01.js?v=2"></script>
+</body>
+</html>

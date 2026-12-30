@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evaluasi Pemanfaatan MoU — Kepala Lembaga WU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=3">
+  <link rel="stylesheet" href="css/components.css?v=3">
+  <link rel="stylesheet" href="css/lk.css?v=3">
+  <script src="js/config.js?v=3"></script>
+</head>
+<body data-screen="LK03.1">
+  <div class="app-shell">
+    <div id="wu-sidebar-mount"></div>
+
+    <main class="main-content">
+      <div class="page-container">
+        <header class="page-header">
+          <h1 class="page-title">Evaluasi Pemanfaatan MoU</h1>
+          <p class="page-subtitle">Evaluasi efektivitas pemanfaatan dokumen kerja sama resmi untuk mengidentifikasi MoU dorman atau minim kegiatan.</p>
+        </header>
+
+        <!-- Warning Alert Callout Banner -->
+        <section class="warning-banner" role="note" aria-label="Peringatan MoU Aktif Belum Digunakan">
+          <div class="warning-banner__left">
+            <span class="warning-banner__icon" id="lk03-warn-icon"></span>
+            <div>
+              <p class="warning-banner__title tabular-nums">MoU Aktif Belum Digunakan: 12 Dokumen</p>
+              <p class="warning-banner__desc" id="lk03-warn-desc">Terdapat 12 dokumen MoU berstatus aktif yang belum memiliki kegiatan Published di tahun akademik 2026/2027.</p>
+            </div>
+          </div>
+          <span class="status-pill status-pill--danger">Perlu Tindak Lanjut</span>
+        </section>
+
+        <!-- Filter Bar -->
+        <search class="filter-card" aria-label="Pencarian dokumen MoU">
+          <form id="lk03-filter-form" class="filter-row" novalidate>
+            <div class="filter-field filter-field--search">
+              <label for="lk03-search" class="visually-hidden">Cari nama MoU, nomor dokumen, atau partner</label>
+              <div class="input-search-wrap">
+                <span class="input-search-wrap__icon" id="lk03-search-icon"></span>
+                <input
+                  type="search"
+                  id="lk03-search"
+                  class="form-input form-input--search"
+                  placeholder="Cari nama MoU, nomor dokumen, atau partner..."
+                  autocomplete="off"
+                >
+              </div>
+            </div>
+            <div class="filter-field" style="flex:0 0 220px;">
+              <label for="lk03-periode" class="visually-hidden">Filter Tahun Akademik</label>
+              <select id="lk03-periode" class="form-select tabular-nums">
+                <option value="2026/2027">T.A.: 2026/2027</option>
+                <option value="2025/2026">T.A.: 2025/2026</option>
+                <option value="2024/2025">T.A.: 2024/2025</option>
+              </select>
+            </div>
+            <button type="button" id="lk03-reset" class="btn btn--outline">
+              <span id="lk03-reset-icon"></span>
+              <span>Reset Filter</span>
+            </button>
+          </form>
+        </search>
+
+        <!-- 3 Evaluation Tabs (LK03.1a / b / c) -->
+        <div class="lk-tabs" role="tablist" aria-label="Kategori evaluasi pemanfaatan MoU">
+          <button type="button" role="tab" class="lk-tab" data-tab="semua" aria-selected="false">Semua MoU</button>
+          <button type="button" role="tab" class="lk-tab lk-tab--active" data-tab="belum" aria-selected="true">MoU Aktif Belum Digunakan</button>
+          <button type="button" role="tab" class="lk-tab" data-tab="sering" aria-selected="false">MoU Sering Digunakan</button>
+        </div>
+
+        <!-- Data Table -->
+        <section class="table-card" aria-labelledby="lk03-caption">
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="lk03-caption">
+            <table class="data-table">
+              <caption id="lk03-caption" class="visually-hidden">Daftar evaluasi pemanfaatan dokumen MoU</caption>
+              <thead>
+                <tr>
+                  <th scope="col" style="width:27%;">Nama &amp; No. Dokumen MoU</th>
+                  <th scope="col" style="width:23%;">Nama Partner</th>
+                  <th scope="col" style="width:19%;">Masa Berlaku</th>
+                  <th scope="col" style="width:10%;">Status MoU</th>
+                  <th scope="col" style="width:11%;">Kegiatan</th>
+                  <th scope="col" class="data-table__actions-col" style="width:10%;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="lk03-tbody"></tbody>
+            </table>
+          </div>
+          <div id="lk03-empty" hidden></div>
+        </section>
+
+        <footer id="lk03-pagination" class="pagination-bar"></footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- LK03.2 Side Drawer Evaluasi Pemanfaatan MoU -->
+  <dialog id="lk03-drawer" class="side-drawer" closedby="any" aria-labelledby="lk03-drawer-title">
+    <div class="side-drawer__header">
+      <div>
+        <h1 id="lk03-drawer-title" class="side-drawer__title">Evaluasi Pemanfaatan MoU</h1>
+        <div class="side-drawer__meta" id="lk03-drawer-meta"></div>
+      </div>
+      <button type="button" id="lk03-drawer-close" class="icon-close-btn" aria-label="Tutup evaluasi pemanfaatan MoU" autofocus></button>
+    </div>
+    <div class="side-drawer__body" id="lk03-drawer-body"></div>
+  </dialog>
+
+  <script src="js/icons.js?v=3"></script>
+  <script src="js/common.js?v=3"></script>
+  <script src="js/lk-sidebar.js?v=3"></script>
+  <script src="js/lk-data.js?v=3"></script>
+  <script src="js/tracker.js?v=3"></script>
+  <script src="js/lk03.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K02.1 - Referensi Kegiatan Kerja Sama</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #FFFFFF;
+      color: #111111;
+      margin: 0;
+      padding: 0;
+    }
+  </style>
+</head>
+<body class="bg-white min-h-screen flex antialiased">
+
+  <!-- Persistent Left Vertical Sidebar -->
+  <aside class="w-[240px] flex-shrink-0 min-h-screen bg-[#F5F5F5] border-r border-[#CCCCCC] flex flex-col justify-between select-none">
+    <div>
+      <!-- Top Identity Block -->
+      <div class="p-6 border-b border-[#CCCCCC]">
+        <h1 class="text-base font-bold text-[#111111] leading-tight">Sistem Internasionalisasi WU</h1>
+        <p class="text-xs text-[#555555] mt-0.5">Westbridge University</p>
+        <div class="mt-3">
+          <span class="inline-block px-2.5 py-1 text-xs font-medium text-[#111111] bg-white border border-[#CCCCCC] rounded-[4px]">
+            Ketua Prodi
+          </span>
+        </div>
+      </div>
+
+      <!-- Navigation Menu -->
+      <nav class="mt-4">
+        <ul class="space-y-0.5">
+          <!-- Item 1: Daftar MoU -->
+          <li>
+            <a href="#" class="flex items-center px-6 py-3 text-sm font-normal text-[#555555] hover:text-[#111111] hover:bg-[#EBEBEB] transition-colors">
+              Daftar MoU
+            </a>
+          </li>
+          <!-- Item 2: Kegiatan Kerja Sama (Active) -->
+          <li>
+            <a href="#" class="flex items-center px-6 py-3 text-sm font-bold text-[#111111] bg-[#E5E5E5] border-l-[3px] border-[#111111]">
+              Kegiatan Kerja Sama
+            </a>
+          </li>
+          <!-- Item 3: Eksplorasi Partner -->
+          <li>
+            <a href="#" class="flex items-center px-6 py-3 text-sm font-normal text-[#555555] hover:text-[#111111] hover:bg-[#EBEBEB] transition-colors">
+              Eksplorasi Partner
+            </a>
+          </li>
+          <!-- Item 4: Laporan Prodi Saya -->
+          <li>
+            <a href="#" class="flex items-center px-6 py-3 text-sm font-normal text-[#555555] hover:text-[#111111] hover:bg-[#EBEBEB] transition-colors">
+              Laporan Prodi Saya
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 bg-white p-8 overflow-x-auto min-w-0">
+    <div class="max-w-[1200px]">
+      
+      <!-- 1. Page Header -->
+      <header class="mb-6">
+        <h2 class="text-2xl font-bold text-[#111111] tracking-tight">Referensi Kegiatan Kerja Sama</h2>
+        <p class="text-sm text-[#555555] mt-1.5 leading-relaxed">
+          Menampilkan seluruh kegiatan kerja sama berstatus Published dari seluruh program studi di Westbridge University sebagai referensi program.
+        </p>
+      </header>
+
+      <!-- 2. Filter Bar -->
+      <section class="bg-[#FAFAFA] border border-[#CCCCCC] rounded-[4px] p-3 mb-6">
+        <div class="flex items-center gap-2.5 flex-nowrap w-full">
+          <!-- Search input -->
+          <div class="relative flex-1 min-w-[210px]">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#555555]">
+              <svg class="w-4 h-4 text-[#555555]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </div>
+            <input 
+              type="text" 
+              placeholder="Cari Partner atau Nama Kegiatan..." 
+              class="w-full pl-9 pr-3 py-1.5 text-xs bg-white text-[#111111] placeholder-[#777777] border border-[#CCCCCC] rounded-[4px] focus:outline-none focus:border-[#111111]"
+            />
+          </div>
+
+          <!-- Dropdown 1: Prodi Pelaksana -->
+          <div class="w-[145px] flex-shrink-0">
+            <select class="w-full px-2.5 py-1.5 text-xs bg-white text-[#111111] border border-[#CCCCCC] rounded-[4px] focus:outline-none focus:border-[#111111] cursor-pointer">
+              <option>Semua Prodi</option>
+              <option>Teknik Informatika</option>
+              <option>Sistem Informasi</option>
+              <option>Manajemen</option>
+              <option>Arsitektur</option>
+              <option>Kedokteran</option>
+              <option>Ilmu Komunikasi</option>
+            </select>
+          </div>
+
+          <!-- Dropdown 2: Negara -->
+          <div class="w-[130px] flex-shrink-0">
+            <select class="w-full px-2.5 py-1.5 text-xs bg-white text-[#111111] border border-[#CCCCCC] rounded-[4px] focus:outline-none focus:border-[#111111] cursor-pointer">
+              <option>Semua Negara</option>
+              <option>Singapura</option>
+              <option>Australia</option>
+              <option>Jepang</option>
+              <option>Malaysia</option>
+              <option>Korea Selatan</option>
+              <option>Jerman</option>
+            </select>
+          </div>
+
+          <!-- Dropdown 3: Jenis Kegiatan -->
+          <div class="w-[140px] flex-shrink-0">
+            <select class="w-full px-2.5 py-1.5 text-xs bg-white text-[#111111] border border-[#CCCCCC] rounded-[4px] focus:outline-none focus:border-[#111111] cursor-pointer">
+              <option>Semua Jenis</option>
+              <option>Short Course / Summer Program</option>
+              <option>Joint Research</option>
+              <option>International Seminar/Conference</option>
+              <option>Guest Lecture</option>
+              <option>Lecturer Exchange</option>
+              <option>Community Service</option>
+            </select>
+          </div>
+
+          <!-- Dropdown 4: Periode Pelaksanaan -->
+          <div class="w-[135px] flex-shrink-0">
+            <select class="w-full px-2.5 py-1.5 text-xs bg-white text-[#111111] border border-[#CCCCCC] rounded-[4px] focus:outline-none focus:border-[#111111] cursor-pointer">
+              <option>Semua Periode</option>
+              <option>2026</option>
+              <option>2025</option>
+              <option>2024</option>
+            </select>
+          </div>
+
+          <!-- Reset Filter Button -->
+          <div class="flex-shrink-0">
+            <button type="button" class="px-3 py-1.5 text-xs font-normal text-[#111111] bg-white border border-[#CCCCCC] rounded-[4px] hover:bg-[#F0F0F0] whitespace-nowrap transition-colors">
+              Reset Filter
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Data Table -->
+      <div class="border border-[#CCCCCC] rounded-[4px] overflow-hidden mb-5">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-[#F5F5F5] border-b border-[#CCCCCC] text-[#111111]">
+              <th class="py-3 px-4 font-semibold w-[240px]">Nama Kegiatan</th>
+              <th class="py-3 px-3 font-semibold w-[130px]">Prodi Pelaksana</th>
+              <th class="py-3 px-3 font-semibold w-[200px]">Partner</th>
+              <th class="py-3 px-3 font-semibold w-[100px]">Negara</th>
+              <th class="py-3 px-3 font-semibold w-[180px]">Jenis Kegiatan</th>
+              <th class="py-3 px-3 font-semibold w-[120px]">Tanggal Pelaksanaan</th>
+              <th class="py-3 px-4 font-semibold text-right w-[90px]">Aksi</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#CCCCCC] bg-white text-[#111111]">
+            <!-- Row 1 -->
+            <tr class="hover:bg-[#FBFBFB]">
+              <td class="py-3 px-4 font-medium text-[#111111]">
+                Summer Course on Artificial Intelligence 2026
+              </td>
+              <td class="py-3 px-3 text-[#333333]">Teknik Informatika</td>
+              <td class="py-3 px-3 text-[#333333]">Nanyang Technological University</td>
+              <td class="py-3 px-3 text-[#333333]">Singapura</td>
+              <td class="py-3 px-3 text-[#333333]">Short Course / Summer Program</td>
+              <td class="py-3 px-3 text-[#333333]">10/07/2026</td>
+              <td class="py-3 px-4 text-right whitespace-nowrap">
+                <a href="#" class="underline text-[#111111] hover:text-[#555555] whitespace-nowrap font-normal">Lihat Detail</a>
+              </td>
+            </tr>
+
+            <!-- Row 2 -->
+            <tr class="hover:bg-[#FBFBFB]">
+              <td class="py-3 px-4 font-medium text-[#111111]">
+                Joint Research on Smart Campus IoT
+              </td>
+              <td class="py-3 px-3 text-[#333333]">Sistem Informasi</td>
+              <td class="py-3 px-3 text-[#333333]">Nanyang Technological University</td>
+              <td class="py-3 px-3 text-[#333333]">Singapura</td>
+              <td class="py-3 px-3 text-[#333333]">Joint Research</td>
+              <td class="py-3 px-3 text-[#333333]">14/02/2026</td>
+              <td class="py-3 px-4 text-right whitespace-nowrap">
+                <a href="#" class="underline text-[#111111] hover:text-[#555555] whitespace-nowrap font-normal">Lihat Detail</a>
+              </td>
+            </tr>
+
+            <!-- Row 3 -->
+            <tr class="hover:bg-[#FBFBFB]">
+              <td class="py-3 px-4 font-medium text-[#111111]">
+                International Seminar on Sustainable Business
+              </td>
+              <td class="py-3 px-3 text-[#333333]">Manajemen</td>
+              <td class="py-3 px-3 text-[#333333]">University of Melbourne</td>
+              <td class="py-3 px-3 text-[#333333]">Australia</td>
+              <td class="py-3 px-3 text-[#333333]">International Seminar/Conference</td>
+              <td class="py-3 px-3 text-[#333333]">22/11/2025</td>
+              <td class="py-3 px-4 text-right whitespace-nowrap">
+                <a href="#" class="underline text-[#111111] hover:text-[#555555] whitespace-nowrap font-normal">Lihat Detail</a>
+              </td>
+            </tr>
+
+            <!-- Row 4 -->
+            <tr class="hover:bg-[#FBFBFB]">
+              <td class="py-3 px-4 font-medium text-[#111111]">
+                Guest Lecture: Modern Urban Architecture
+              </td>
+              <td class="py-3 px-3 text-[#333333]">Arsitektur</td>
+              <td class="py-3 px-3 text-[#333333]">Kyoto University</td>
+              <td class="py-3 px-3 text-[#333333]">Jepang</td>
+              <td class="py-3 px-3 text-[#333333]">Guest Lecture</td>
+              <td class="py-3 px-3 text-[#333333]">08/10/2025</td>
+              <td class="py-3 px-4 text-right whitespace-nowrap">
+                <a href="#" class="underline text-[#111111] hover:text-[#555555] whitespace-nowrap font-normal">Lihat Detail</a>
+              </td>
+            </tr>
+
+            <!-- Row 5 -->
+            <tr class="hover:bg-[#FBFBFB]">
+              <td class="py-3 px-4 font-medium text-[#111111]">
+                Inbound Lecturer Exchange in Biomedical Data
+              </td>
+              <td class="py-3 px-3 text-[#333333]">Kedokteran</td>
+              <td class="py-3 px-3 text-[#333333]">Universiti Malaya</td>
+              <td class="py-3 px-3 text-[#333333]">Malaysia</td>
+              <td class="py-3 px-3 text-[#333333]">Lecturer Exchange</td>
+              <td class="py-3 px-3 text-[#333333]">19/08/2025</td>
+              <td class="py-3 px-4 text-right whitespace-nowrap">
+                <a href="#" class="underline text-[#111111] hover:text-[#555555] whitespace-nowrap font-normal">Lihat Detail</a>
+              </td>
+            </tr>
+
+            <!-- Row 6 -->
+            <tr class="hover:bg-[#FBFBFB]">
+              <td class="py-3 px-4 font-medium text-[#111111]">
+                Cross-Border Community Service Literacy
+              </td>
+              <td class="py-3 px-3 text-[#333333]">Ilmu Komunikasi</td>
+              <td class="py-3 px-3 text-[#333333]">Seoul National University</td>
+              <td class="py-3 px-3 text-[#333333]">Korea Selatan</td>
+              <td class="py-3 px-3 text-[#333333]">Community Service</td>
+              <td class="py-3 px-3 text-[#333333]">03/06/2025</td>
+              <td class="py-3 px-4 text-right whitespace-nowrap">
+                <a href="#" class="underline text-[#111111] hover:text-[#555555] whitespace-nowrap font-normal">Lihat Detail</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 4. Simple Pagination Footer -->
+      <div class="flex items-center justify-between text-xs text-[#555555] pt-1">
+        <div>
+          Menampilkan 1–6 dari 38 kegiatan (Published)
+        </div>
+        <div class="flex items-center space-x-1 select-none">
+          <button type="button" class="px-2.5 py-1 border border-[#CCCCCC] rounded-[4px] bg-white text-[#555555] hover:bg-[#F5F5F5] cursor-pointer">
+            Sebelumnya
+          </button>
+          <button type="button" class="px-2.5 py-1 border border-[#111111] rounded-[4px] bg-[#111111] text-white font-medium">
+            1
+          </button>
+          <button type="button" class="px-2.5 py-1 border border-[#CCCCCC] rounded-[4px] bg-white text-[#111111] hover:bg-[#F5F5F5]">
+            2
+          </button>
+          <button type="button" class="px-2.5 py-1 border border-[#CCCCCC] rounded-[4px] bg-white text-[#111111] hover:bg-[#F5F5F5]">
+            3
+          </button>
+          <button type="button" class="px-2.5 py-1 border border-[#CCCCCC] rounded-[4px] bg-white text-[#111111] hover:bg-[#F5F5F5]">
+            4
+          </button>
+          <button type="button" class="px-2.5 py-1 border border-[#CCCCCC] rounded-[4px] bg-white text-[#111111] hover:bg-[#F5F5F5]">
+            Berikutnya
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>

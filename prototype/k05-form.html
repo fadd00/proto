@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buat / Edit Laporan Kegiatan — Sistem Internasionalisasi WU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=2">
+  <link rel="stylesheet" href="css/components.css?v=2">
+  <script src="js/config.js?v=2"></script>
+</head>
+<body data-screen="K05.3">
+  <div class="app-shell">
+    <div id="wu-sidebar-mount"></div>
+
+    <main class="main-content">
+      <div class="page-container">
+        <header class="page-header">
+          <a href="k05.html" class="back-link">
+            <span id="form-back-icon"></span>
+            <span>Kembali ke Laporan Prodi Saya</span>
+          </a>
+          <h1 class="page-title">Buat / Edit Laporan Kegiatan Kerja Sama</h1>
+          <p class="page-subtitle">Simpan sebagai Draft selama data belum lengkap, atau Publish agar dapat dijadikan referensi lintas prodi di K02.</p>
+        </header>
+
+        <form id="k05-report-form" novalidate style="display:flex;flex-direction:column;gap:24px;">
+          <section class="section-card">
+            <div class="section-card__header">
+              <h2 class="section-card__title">FORMULIR LAPORAN KEGIATAN INTERNASIONAL</h2>
+            </div>
+            <div class="section-card__body" style="gap:18px;">
+              <div class="form-group">
+                <label for="f-nama" class="form-group__label">Nama Kegiatan <span class="form-group__req" aria-hidden="true">*</span></label>
+                <input type="text" id="f-nama" name="nama" class="form-input" required placeholder="Contoh: Collaborative AI Workshop & Student Hackathon 2026" aria-describedby="err-nama">
+                <span id="err-nama" class="form-error-msg">Nama kegiatan wajib diisi.</span>
+              </div>
+
+              <div class="form-grid form-grid--2">
+                <div class="form-group">
+                  <label for="f-partner" class="form-group__label">Partner <span class="form-group__req" aria-hidden="true">*</span></label>
+                  <select id="f-partner" name="partnerId" class="form-select" required></select>
+                </div>
+                <div class="form-group">
+                  <label for="f-jenis" class="form-group__label">Jenis Kegiatan <span class="form-group__req" aria-hidden="true">*</span></label>
+                  <select id="f-jenis" name="jenis" class="form-select" required></select>
+                </div>
+              </div>
+
+              <div class="form-grid form-grid--3">
+                <div class="form-group">
+                  <label for="f-tanggal" class="form-group__label">Tanggal Pelaksanaan <span class="form-group__req" aria-hidden="true">*</span></label>
+                  <input type="text" id="f-tanggal" name="tanggal" class="form-input tabular-nums" required placeholder="DD/MM/YYYY" pattern="\d{2}/\d{2}/\d{4}" aria-describedby="err-tanggal">
+                  <span id="err-tanggal" class="form-error-msg">Gunakan format tanggal DD/MM/YYYY (mis. 02/05/2026).</span>
+                </div>
+                <div class="form-group">
+                  <label for="f-periode" class="form-group__label">Periode Akademik <span class="form-group__req" aria-hidden="true">*</span></label>
+                  <select id="f-periode" name="periode" class="form-select tabular-nums" required></select>
+                </div>
+                <div class="form-group">
+                  <label for="f-peserta" class="form-group__label">Jumlah Peserta <span class="form-group__req" aria-hidden="true">*</span></label>
+                  <input type="text" id="f-peserta" name="peserta" class="form-input tabular-nums" inputmode="numeric" required placeholder="Contoh: 40" aria-describedby="err-peserta">
+                  <span id="err-peserta" class="form-error-msg">Masukkan jumlah peserta dalam angka valid.</span>
+                </div>
+              </div>
+
+              <div class="form-grid form-grid--2">
+                <div class="form-group">
+                  <label for="f-bidang" class="form-group__label">Bidang Kerja Sama <span class="form-group__req" aria-hidden="true">*</span></label>
+                  <select id="f-bidang" name="bidang" class="form-select" required></select>
+                </div>
+                <div class="form-group">
+                  <label for="f-mou" class="form-group__label">Dasar Hukum / MoU (Opsional)</label>
+                  <select id="f-mou" name="mouNo" class="form-select">
+                    <option value="">Dilaksanakan Tanpa MoU</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="f-deskripsi" class="form-group__label">Deskripsi Singkat Kegiatan <span class="form-group__req" aria-hidden="true">*</span></label>
+                <textarea id="f-deskripsi" name="deskripsi" class="form-textarea" rows="3" required placeholder="Jelaskan ringkasan pelaksanaan, metode, dan ruang lingkup kegiatan..." aria-describedby="err-deskripsi"></textarea>
+                <span id="err-deskripsi" class="form-error-msg">Deskripsi singkat kegiatan wajib diisi.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="f-hasil" class="form-group__label">Hasil &amp; Dampak Kegiatan</label>
+                <textarea id="f-hasil" name="hasil" class="form-textarea" rows="3" placeholder="Masukkan capaian, luaran publikasi, atau tindak lanjut program..."></textarea>
+              </div>
+            </div>
+          </section>
+
+          <div class="form-footer-actions">
+            <a href="k05.html" class="btn btn--outline">Batal</a>
+            <div class="form-footer-actions__right">
+              <button type="button" id="btn-save-draft" class="btn btn--outline-primary">Simpan sebagai Draft</button>
+              <button type="submit" id="btn-publish" class="btn btn--primary">Publish Laporan</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/icons.js?v=2"></script>
+  <script src="js/data.js?v=2"></script>
+  <script src="js/common.js?v=2"></script>
+  <script src="js/sidebar.js?v=2"></script>
+  <script src="js/mou-drawer.js?v=2"></script>
+  <script src="js/tracker.js?v=2"></script>
+  <script src="js/k05-form.js?v=2"></script>
+</body>
+</html>

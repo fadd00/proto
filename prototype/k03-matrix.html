@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matriks Perbandingan Partner — Sistem Internasionalisasi WU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=2">
+  <link rel="stylesheet" href="css/components.css?v=2">
+  <script src="js/config.js?v=2"></script>
+</head>
+<body data-screen="K03.2">
+  <div class="app-shell">
+    <div id="wu-sidebar-mount"></div>
+
+    <main class="main-content">
+      <div class="page-container">
+        <!-- Header with Back Link & + Tambah Partner Action -->
+        <header class="page-header page-header--row">
+          <div class="page-header__left">
+            <a href="k03.html" class="back-link" data-track="k03-matrix-back">
+              <span id="matrix-back-icon"></span>
+              <span>Kembali ke Hasil Pencarian</span>
+            </a>
+            <h1 class="page-title">Matriks Perbandingan Partner</h1>
+            <p class="page-subtitle" id="matrix-subtitle"></p>
+          </div>
+          <div style="padding-top:24px;">
+            <button type="button" id="btn-add-partner" class="btn btn--outline-primary" data-track="k03-matrix-add-partner">
+              <span id="matrix-add-icon"></span>
+              <span id="matrix-add-label">Tambah Partner</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Side-by-Side Comparison Matrix (6 Mandatory SRS AC 5 Attributes) -->
+        <section class="matrix-card" aria-labelledby="matrix-caption">
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="matrix-caption">
+            <table class="matrix-table" id="matrix-table">
+              <caption id="matrix-caption" class="visually-hidden">Matriks perbandingan berdampingan 6 atribut partner kerja sama</caption>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Native Modal Dialog: + Tambah Partner (up to 4 max) -->
+  <dialog id="add-partner-dialog" class="modal-dialog" closedby="any" aria-labelledby="add-partner-title">
+    <div class="modal-dialog__header">
+      <h1 id="add-partner-title" class="modal-dialog__title">Tambah Partner ke Matriks</h1>
+      <button type="button" id="add-partner-close" class="icon-close-btn" aria-label="Tutup dialog tambah partner" autofocus></button>
+    </div>
+    <div class="modal-dialog__body">
+      <p style="margin:0 0 14px;">Pilih kandidat partner tambahan untuk dibandingkan berdampingan (maksimal 4 partner).</p>
+      <div id="add-partner-list" class="picker-list"></div>
+    </div>
+  </dialog>
+
+  <script src="js/icons.js?v=2"></script>
+  <script src="js/data.js?v=2"></script>
+  <script src="js/common.js?v=2"></script>
+  <script src="js/sidebar.js?v=2"></script>
+  <script src="js/mou-drawer.js?v=2"></script>
+  <script src="js/tracker.js?v=2"></script>
+  <script src="js/k03-matrix.js?v=2"></script>
+</body>
+</html>

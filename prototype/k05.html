@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laporan Prodi Saya — Sistem Internasionalisasi WU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=2">
+  <link rel="stylesheet" href="css/components.css?v=2">
+  <script src="js/config.js?v=2"></script>
+</head>
+<body data-screen="K05.1">
+  <div class="app-shell">
+    <div id="wu-sidebar-mount"></div>
+
+    <main class="main-content">
+      <div class="page-container">
+        <!-- Header + Primary CTA -->
+        <header class="page-header page-header--row">
+          <div class="page-header__left">
+            <h1 class="page-title">Laporan Prodi Saya</h1>
+            <p class="page-subtitle">Kelola arsip laporan kegiatan kerja sama internasional Program Studi S1 Teknik Informatika (Draft maupun Published).</p>
+          </div>
+          <a href="k05-form.html" class="btn btn--primary" data-track="k05-buat-laporan">
+            <span id="k05-plus-icon"></span>
+            <span>Buat Laporan Baru</span>
+          </a>
+        </header>
+
+        <!-- Filter Bar -->
+        <search class="filter-card" aria-label="Pencarian dan penyaringan laporan prodi">
+          <form id="k05-filter-form" class="filter-row" novalidate>
+            <div class="filter-field filter-field--search">
+              <label for="k05-search" class="visually-hidden">Cari laporan kegiatan</label>
+              <div class="input-search-wrap">
+                <span class="input-search-wrap__icon" id="k05-search-icon"></span>
+                <input
+                  type="search"
+                  id="k05-search"
+                  class="form-input form-input--search"
+                  placeholder="Cari nama kegiatan, partner, atau nomor MoU..."
+                  autocomplete="off"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                >
+              </div>
+            </div>
+
+            <div class="filter-field">
+              <label for="k05-jenis" class="visually-hidden">Filter Jenis Kegiatan</label>
+              <select id="k05-jenis" class="form-select">
+                <option value="">Semua Jenis Kegiatan</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="k05-status" class="visually-hidden">Filter Status Laporan</label>
+              <select id="k05-status" class="form-select">
+                <option value="">Semua Status</option>
+                <option value="Published">Published</option>
+                <option value="Draft">Draft</option>
+              </select>
+            </div>
+
+            <button type="button" id="k05-reset" class="btn btn--outline">
+              <span id="k05-reset-icon"></span>
+              <span>Reset Filter</span>
+            </button>
+          </form>
+        </search>
+
+        <!-- Table Subheader -->
+        <div class="table-subheader">
+          <h2 class="table-subheader__title">DAFTAR ARSIP LAPORAN PRODI — S1 TEKNIK INFORMATIKA</h2>
+          <span class="table-subheader__meta tabular-nums" id="k05-count-meta"></span>
+        </div>
+
+        <!-- Data Table -->
+        <section class="table-card" aria-labelledby="k05-table-caption">
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="k05-table-caption">
+            <table class="data-table">
+              <caption id="k05-table-caption" class="visually-hidden">Daftar arsip laporan kegiatan prodi S1 Teknik Informatika</caption>
+              <thead>
+                <tr>
+                  <th scope="col" style="width:24%;">Nama Kegiatan</th>
+                  <th scope="col" style="width:20%;">Partner &amp; Negara</th>
+                  <th scope="col" style="width:15%;">Jenis Kegiatan</th>
+                  <th scope="col" style="width:10%;">Tanggal</th>
+                  <th scope="col" style="width:12%;">Dasar MoU</th>
+                  <th scope="col" style="width:9%;">Status</th>
+                  <th scope="col" class="data-table__actions-col" style="width:10%;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="k05-tbody"></tbody>
+            </table>
+          </div>
+          <div id="k05-empty" hidden></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- K05.4 Modal Konfirmasi Hapus Laporan (Native <dialog>, autofocus on safe Batal button) -->
+  <dialog id="delete-dialog" class="modal-dialog" closedby="any" aria-labelledby="delete-dialog-title">
+    <div class="modal-dialog__header">
+      <h1 id="delete-dialog-title" class="modal-dialog__title">Hapus Laporan Kegiatan?</h1>
+      <button type="button" id="delete-dialog-close" class="icon-close-btn" aria-label="Tutup modal konfirmasi"></button>
+    </div>
+    <div class="modal-dialog__body">
+      <p id="delete-dialog-message" style="margin:0;"></p>
+    </div>
+    <div class="modal-dialog__footer">
+      <button type="button" id="delete-cancel-btn" class="btn btn--outline" autofocus>Batal</button>
+      <button type="button" id="delete-confirm-btn" class="btn btn--danger-soft">Ya, Hapus Laporan</button>
+    </div>
+  </dialog>
+
+  <script src="js/icons.js?v=2"></script>
+  <script src="js/data.js?v=2"></script>
+  <script src="js/common.js?v=2"></script>
+  <script src="js/sidebar.js?v=2"></script>
+  <script src="js/mou-drawer.js?v=2"></script>
+  <script src="js/tracker.js?v=2"></script>
+  <script src="js/k05.js?v=2"></script>
+</body>
+</html>

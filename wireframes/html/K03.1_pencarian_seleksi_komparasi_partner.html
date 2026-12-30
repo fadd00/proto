@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>K03.1 - Pencarian Partner &amp; Seleksi Komparasi (Final)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #111111;
+      background-color: #FFFFFF;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex bg-white text-[#111111]">
+<!-- PERSISTENT LEFT VERTICAL SIDEBAR (240px, #F5F5F5) -->
+<aside class="w-[240px] flex-shrink-0 bg-[#F5F5F5] border-r border-[#CCCCCC] min-h-screen flex flex-col">
+<!-- Top Identity Block -->
+<div class="p-6 border-b border-[#E5E5E5]">
+<h2 class="text-[15px] font-bold tracking-tight text-[#111111] leading-snug">Sistem Internasionalisasi WU</h2>
+<p class="text-[12px] text-[#555555] mt-0.5">Westbridge University</p>
+<div class="mt-3">
+<span class="inline-block px-2.5 py-1 text-[11px] font-medium border border-[#CCCCCC] bg-white text-[#333333] rounded">Ketua Prodi</span>
+</div>
+</div>
+<!-- Navigation Menu Items -->
+<nav class="py-4 flex-1">
+<ul class="space-y-1">
+<li>
+<a class="block px-6 py-2.5 text-[13px] font-medium text-[#555555] hover:text-[#111111] hover:bg-[#EAEAEA]" href="#">
+            Daftar MoU
+          </a>
+</li>
+<li>
+<a class="block px-6 py-2.5 text-[13px] font-medium text-[#555555] hover:text-[#111111] hover:bg-[#EAEAEA]" href="#">
+            Kegiatan Kerja Sama
+          </a>
+</li>
+<li>
+<!-- ACTIVE state: #E5E5E5 background, 3px solid #111111 left accent bar, bold text -->
+<a class="block px-6 py-2.5 text-[13px] font-bold text-[#111111] bg-[#E5E5E5] border-l-[3px] border-[#111111]" href="#">
+            Eksplorasi Partner
+          </a>
+</li>
+<li>
+<a class="block px-6 py-2.5 text-[13px] font-medium text-[#555555] hover:text-[#111111] hover:bg-[#EAEAEA]" href="#">
+            Laporan Prodi Saya
+          </a>
+</li>
+</ul>
+</nav>
+</aside>
+<!-- MAIN CONTENT AREA -->
+<main class="flex-1 flex flex-col min-w-0 bg-white relative pb-28">
+<div class="p-8 max-w-[1200px] w-full">
+<!-- 1. Page Header -->
+<div class="mb-6">
+<h1 class="text-[24px] font-bold text-[#111111] leading-tight">Eksplorasi &amp; Komparasi Partner</h1>
+<p class="text-[14px] text-[#555555] mt-1.5 leading-normal">
+          Saring partner sesuai kebutuhan rencana kegiatan prodi, lalu tandai 2 hingga 4 partner untuk dibandingkan.
+        </p>
+</div>
+<!-- 2. Filter-First Criteria Box (4 labeled dropdowns + Reset Filter in one row) -->
+<div class="bg-[#FAFAFA] border border-[#CCCCCC] rounded p-4 mb-6">
+<div class="grid grid-cols-1 md:grid-cols-5 gap-3 items-end" style="display: grid; grid-template-columns: 1.05fr 1.55fr 0.85fr 1fr auto; gap: 12px; align-items: end;">
+<!-- Dropdown 1 -->
+<div>
+<label class="block text-[11px] font-semibold text-[#555555] mb-1">Bidang Kerja Sama</label>
+<select class="w-full bg-white border border-[#CCCCCC] text-[#111111] text-[13px] rounded px-2.5 py-1.5 focus:outline-none focus:border-[#111111]">
+<option selected="">Teknologi Informasi</option>
+<option>Teknik</option>
+<option>Bisnis dan Manajemen</option>
+<option>Sains</option>
+<option>Pendidikan</option>
+</select>
+</div>
+<!-- Dropdown 2 -->
+<div>
+<label class="block text-[11px] font-semibold text-[#555555] mb-1 whitespace-nowrap" title="Jenis Kegiatan yang Direncanakan">Jenis Kegiatan yang Direncanakan</label>
+<select class="w-full bg-white border border-[#CCCCCC] text-[#111111] text-[13px] rounded px-2.5 py-1.5 focus:outline-none focus:border-[#111111]">
+<option selected="">Student Exchange</option>
+<option>Joint Research</option>
+<option>Short Course / Summer</option>
+<option>Guest Lecture</option>
+<option>Community Service</option>
+</select>
+</div>
+<!-- Dropdown 3 -->
+<div>
+<label class="block text-[11px] font-semibold text-[#555555] mb-1">Negara</label>
+<select class="w-full bg-white border border-[#CCCCCC] text-[#111111] text-[13px] rounded px-2.5 py-1.5 focus:outline-none focus:border-[#111111]">
+<option selected="">Semua Negara</option>
+<option>Singapura</option>
+<option>Jepang</option>
+<option>Jerman</option>
+<option>Malaysia</option>
+<option>Belanda</option>
+<option>Korea Selatan</option>
+</select>
+</div>
+<!-- Dropdown 4 -->
+<div>
+<label class="block text-[11px] font-semibold text-[#555555] mb-1">Status MoU</label>
+<select class="w-full bg-white border border-[#CCCCCC] text-[#111111] text-[13px] rounded px-2.5 py-1.5 focus:outline-none focus:border-[#111111]">
+<option selected="">Semua Status MoU</option>
+<option>MoU Aktif</option>
+<option>MoU Berakhir</option>
+<option>Belum Ada MoU</option>
+</select>
+</div>
+<!-- Secondary outline button: Reset Filter -->
+<div>
+<button class="w-full h-[34px] bg-white border border-[#CCCCCC] text-[#111111] text-[13px] font-medium rounded hover:bg-[#F0F0F0] active:bg-[#E5E5E5] transition-colors whitespace-nowrap px-4" type="button">
+              Reset Filter
+            </button>
+</div>
+</div>
+</div>
+<!-- 3. Results Summary Line -->
+<div class="mb-4">
+<p class="text-[13px] text-[#555555]">
+          Menampilkan <span class="font-bold text-[#111111]">6 partner</span> yang sesuai kriteria kebutuhan
+        </p>
+</div>
+<!-- 4. 2-Column Partner Card Grid (6 cards in 3 rows x 2 columns, 16px gap) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Card 1 (SELECTED) -->
+<div class="bg-white border-2 border-[#111111] rounded p-4 flex flex-col justify-between shadow-sm">
+<div>
+<!-- Top bar -->
+<div class="flex items-center justify-between mb-2">
+<label class="inline-flex items-center gap-2 cursor-pointer">
+<input checked="" class="w-4 h-4 accent-[#111111] rounded cursor-pointer" type="checkbox"/>
+<span class="text-[12px] font-bold text-[#111111]">Bandingkan</span>
+</label>
+<!-- Badge: MoU Aktif (solid #222222 fill white text) -->
+<span class="px-2 py-0.5 text-[11px] font-bold bg-[#222222] text-white rounded">
+                MoU Aktif
+              </span>
+</div>
+<!-- Partner Name & Country -->
+<h3 class="text-[16px] font-bold text-[#111111] leading-snug">Nanyang Technological University</h3>
+<p class="text-[13px] text-[#555555] mt-0.5">Singapura</p>
+<!-- Past Activity line -->
+<p class="text-[12px] text-[#333333] mt-2.5">
+              Jumlah Kegiatan Sebelumnya dengan WU: <span class="font-semibold text-[#111111]">4 Kegiatan (Published)</span>
+</p>
+<!-- Tags -->
+<div class="flex flex-wrap gap-1.5 mt-3">
+<span class="px-2 py-0.5 text-[11px] font-medium border border-[#CCCCCC] bg-[#FAFAFA] text-[#333333] rounded">Teknologi Informasi</span>
+<span class="px-2 py-0.5 text-[11px] font-medium border border-[#CCCCCC] bg-[#FAFAFA] text-[#333333] rounded">Teknik</span>
+</div>
+</div>
+<!-- Footer Link -->
+<div class="mt-4 pt-3 border-t border-[#EEEEEE]">
+<a class="text-[12px] font-medium text-[#111111] underline hover:text-[#555555]" href="#">
+              Lihat Profil Lengkap -&gt;
+            </a>
+</div>
+</div>
+<!-- Card 2 (SELECTED) -->
+<div class="bg-white border-2 border-[#111111] rounded p-4 flex flex-col justify-between shadow-sm">
+<div>
+<!-- Top bar -->
+<div class="flex items-center justify-between mb-2">
+<label class="inline-flex items-center gap-2 cursor-pointer">
+<input checked="" class="w-4 h-4 accent-[#111111] rounded cursor-pointer" type="checkbox"/>
+<span class="text-[12px] font-bold text-[#111111]">Bandingkan</span>
+</label>
+<!-- Badge: MoU Aktif -->
+<span class="px-2 py-0.5 text-[11px] font-bold bg-[#222222] text-white rounded">
+                MoU Aktif
+              </span>
+</div>
+<!-- Partner Name & Country -->
+<h3 class="text-[16px] font-bold text-[#111111] leading-snug">Kyoto University</h3>
+<p class="text-[13px] text-[#555555] mt-0.5">Jepang</p>
+<!-- Past Activity line -->
+<p class="text-[12px] text-[#333333] mt-2.5">
+              Jumlah Kegiatan Sebelumnya dengan WU: <span class="font-semibold text-[#111111]">3 Kegiatan (Published)</span>
+</p>
+<!-- Tags -->
+<div class="flex flex-wrap gap-1.5 mt-3">
+<span class="px-2 py-0.5 text-[11px] font-medium border border-[#CCCCCC] bg-[#FAFAFA] text-[#333333] rounded">Teknologi Informasi</span>
+<span class="px-2 py-0.5 text-[11px] font-medium border border-[#CCCCCC] bg-[#FAFAFA] text-[#333333] rounded">Sains</span>
+<span class="px-2 py-0.5 text-[11px] font-medium border border-[#CCCCCC] bg-[#FAFAFA] text-[#333333] rounded">Teknik</span>
+</div>
+</div>
+<!-- Footer Link -->
+<div class="mt-4 pt-3 border-t border-[#EEEEEE]">
+<a class="text-[12px] font-medium text-[#111111] underline hover:text-[#555555]" href="#">
+              Lihat Profil Lengkap -&gt;
+            </a>
+</div>
+</div>
+<!-- Card 3 (SELECTED) -->
+<div class="bg-white border-2 border-[#111111] rounded p-4 flex flex-col justify-between shadow-sm">
+<div>
+<!-- Top bar -->
+<div class="flex items-center justify-between mb-2">
+<label class="inline-flex items-center gap-2 cursor-pointer">
+<input checked="" class="w-4 h-4 accent-[#111111] rounded cursor-pointer" type="checkbox"/>
+<span class="text-[12px] font-bold text-[#111111]">Bandingkan</span>
+</label>
+<!-- Badge: MoU Berakhir (#EEEEEE fill #333333 text 1px border) -->
+<span class="px-2 py-0.5 text-[11px] font-medium bg-[#EEEEEE] border border-[#CCCCCC] text-[#333333] rounded">
+                MoU Berakhir
+              </span>
+</div>
+<!-- Partner Name & Country -->
+<h3 class="text-[16px] font-bold text-[#111111] leading-snug">Technical University of Munich</h3>
+<p class="text-[13px] text-[#555555] mt-0.5">Jerman</p>
+<!-- Past Activity line -->
+<p class="text-[12px] text-[#333333] mt-2.5">
+              Jumlah Kegiatan Sebelumnya dengan WU: <span class="font-semibold text-[#111111]">2 Kegiatan (Published)</span>
+</p>
+<!-- Tags -->
+<div class="flex flex-wrap gap-1.5 mt-3">
+<span class="px-2 py-0.5 text-[11px] font-medium border border-[#CCCCCC] bg-[#FAFAFA] text-[#333333] rounded">Teknik</span>
+<span class="px-2 py-0.5 text-[11px] font-medium border border-[#CCCCCC] bg-[#FAFAFA] text-[#333333] rounded">Teknologi Informasi</span>
+</div>
+</div>
+<!-- Footer Link -->
+<div class="mt-4 pt-3 border-t border-[#EEEEEE]">
+<a class="text-[12px] font-medium text-[#111111] underline hover:text-[#555555]" href="#">
+              Lihat Profil Lengkap -&gt;
+            </a>
+</div>
+</div>
+<!-- Card 4 (unselected) -->
+<div class="bg-white border border-[#CCCCCC] rounded p-4 flex flex-col justify-between hover:border-[#888888] transition-colors">
+<div>
+<!-- Top bar -->
+<div class="flex items-center justify-between mb-2">
+<label class="inline-flex items-center gap-2 cursor-pointer">
+<input class="w-4 h-4 accent-[#111111] rounded cursor-pointer" type="checkbox"/>
+<span class="text-[12px] text-[#555555]">Bandingkan</span>
+</label>
+<!-- Badge: MoU Berakhir -->
+<span class="px-2 py-0.5 text-[11px] font-medium bg-[#EEEEEE] border border-[#CCCCCC] text-[#333333] rounded">
+                MoU Berakhir
+              </span>
+</div>
+<!-- Partner Name & Country -->
+<h3 class="text-[16px] font-bold text-[#111111] leading-snug">Seoul National University</h3>
+<p class="text-[13px] text-[#555555] mt-0.5">Korea Selatan</p>
+<!-- Past Activity line -->
+<p class="text-[12px] text-[#333333] mt-2.5">
+              Jumlah Kegiatan Sebelumnya dengan WU: <span class="font-semibold text-[#111111]">1 Kegiatan (Published)</span>
+</p>
+<!-- Tags -->
+<div class="flex flex-wrap gap-1.5 mt-3">
+<span class="px-2 py-0.5 text-[11px] font-medium border border-[#CCCCCC] bg-[#FAFAFA] text-[#333333] rounded">Teknologi Informasi</span>
+<span class="px-2 py-0.5 text-[11px] font-medium border border-[#CCCCCC] bg-[#FAFAFA] text-[#333333] rounded">Bisnis dan Manajemen</span>
+</div>
+</div>
+<!-- Footer Link -->
+<div class="mt-4 pt-3 border-t border-[#EEEEEE]">
+<a class="text-[12px] font-medium text-[#111111] underline hover:text-[#555555]" href="#">
+              Lihat Profil Lengkap -&gt;
+            </a>
+</div>
+</div>
+<!-- Card 5 (unselected) -->
+<div class="bg-white border border-[#CCCCCC] rounded p-4 flex flex-col justify-between hover:border-[#888888] transition-colors">
+<div>
+<!-- Top bar -->
+<div class="flex items-center justify-between mb-2">
+<label class="inline-flex items-center gap-2 cursor-pointer">
+<input class="w-4 h-4 accent-[#111111] rounded cursor-pointer" type="checkbox"/>
+<span class="text-[12px] text-[#555555]">Bandingkan</span>
+</label>
+<!-- Badge: MoU Aktif -->
+<span class="px-2 py-0.5 text-[11px] font-bold bg-[#222222] text-white rounded">
+                MoU Aktif
+              </span>
+</div>
+<!-- Partner Name & Country -->
+<h3 class="text-[16px] font-bold text-[#111111] leading-snug">Universiti Malaya</h3>
+<p class="text-[13px] text-[#555555] mt-0.5">Malaysia</p>
+<!-- Past Activity line -->
+<p class="text-[12px] text-[#333333] mt-2.5">
+              Jumlah Kegiatan Sebelumnya dengan WU: <span class="font-semibold text-[#111111]">5 Kegiatan (Published)</span>
+</p>
+<!-- Tags -->
+<div class="flex flex-wrap gap-1.5 mt-3">
+<span class="px-2 py-0.5 text-[11px] font-medium border border-[#CCCCCC] bg-[#FAFAFA] text-[#333333] rounded">Teknologi Informasi</span>
+<span class="px-2 py-0.5 text-[11px] font-medium border border-[#CCCCCC] bg-[#FAFAFA] text-[#333333] rounded">Pendidikan</span>
+</div>
+</div>
+<!-- Footer Link -->
+<div class="mt-4 pt-3 border-t border-[#EEEEEE]">
+<a class="text-[12px] font-medium text-[#111111] underline hover:text-[#555555]" href="#">
+              Lihat Profil Lengkap -&gt;
+            </a>
+</div>
+</div>
+<!-- Card 6 (unselected) -->
+<div class="bg-white border border-[#CCCCCC] rounded p-4 flex flex-col justify-between hover:border-[#888888] transition-colors">
+<div>
+<!-- Top bar -->
+<div class="flex items-center justify-between mb-2">
+<label class="inline-flex items-center gap-2 cursor-pointer">
+<input class="w-4 h-4 accent-[#111111] rounded cursor-pointer" type="checkbox"/>
+<span class="text-[12px] text-[#555555]">Bandingkan</span>
+</label>
+<!-- Badge: Belum Ada MoU (#FFFFFF fill 1px dashed #888888 border #555555 text) -->
+<span class="px-2 py-0.5 text-[11px] font-medium bg-white border border-dashed border-[#888888] text-[#555555] rounded">
+                Belum Ada MoU
+              </span>
+</div>
+<!-- Partner Name & Country -->
+<h3 class="text-[16px] font-bold text-[#111111] leading-snug">Delft University of Technology</h3>
+<p class="text-[13px] text-[#555555] mt-0.5">Belanda</p>
+<!-- Past Activity line -->
+<p class="text-[12px] text-[#333333] mt-2.5">
+              Jumlah Kegiatan Sebelumnya dengan WU: <span class="font-semibold text-[#111111]">0 Kegiatan (Published)</span>
+</p>
+<!-- Tags -->
+<div class="flex flex-wrap gap-1.5 mt-3">
+<span class="px-2 py-0.5 text-[11px] font-medium border border-[#CCCCCC] bg-[#FAFAFA] text-[#333333] rounded">Teknik</span>
+<span class="px-2 py-0.5 text-[11px] font-medium border border-[#CCCCCC] bg-[#FAFAFA] text-[#333333] rounded">Teknologi Informasi</span>
+</div>
+</div>
+<!-- Footer Link -->
+<div class="mt-4 pt-3 border-t border-[#EEEEEE]">
+<a class="text-[12px] font-medium text-[#111111] underline hover:text-[#555555]" href="#">
+              Lihat Profil Lengkap -&gt;
+            </a>
+</div>
+</div>
+</div>
+</div>
+<!-- 5. FLOATING COMPARISON TRAY (docked sticky bar across bottom of main content area) -->
+<div class="sticky bottom-0 left-0 right-0 bg-[#F5F5F5] border-t-2 border-[#111111] px-6 py-4 flex flex-wrap items-center justify-between gap-4 shadow-md z-30">
+<!-- Left side: Selected partners chips -->
+<div class="flex items-center flex-wrap gap-3">
+<span class="text-[13px] font-bold text-[#111111] whitespace-nowrap">
+          Dipilih untuk Dibandingkan (3/4):
+        </span>
+<div class="flex flex-wrap gap-2">
+<!-- Chip 1 -->
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-[12px] font-medium bg-white border border-[#CCCCCC] rounded text-[#111111]">
+<span>Nanyang Technological University</span>
+<button class="text-[#888888] hover:text-[#111111] font-bold leading-none cursor-pointer" type="button">×</button>
+</span>
+<!-- Chip 2 -->
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-[12px] font-medium bg-white border border-[#CCCCCC] rounded text-[#111111]">
+<span>Kyoto University</span>
+<button class="text-[#888888] hover:text-[#111111] font-bold leading-none cursor-pointer" type="button">×</button>
+</span>
+<!-- Chip 3 -->
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-[12px] font-medium bg-white border border-[#CCCCCC] rounded text-[#111111]">
+<span>Technical University of Munich</span>
+<button class="text-[#888888] hover:text-[#111111] font-bold leading-none cursor-pointer" type="button">×</button>
+</span>
+</div>
+</div>
+<!-- Right side: Actions -->
+<div class="flex items-center gap-4">
+<button class="text-[13px] font-medium text-[#111111] underline hover:text-[#555555] transition-colors cursor-pointer" type="button">
+          Hapus Semua
+        </button>
+<button class="bg-[#111111] text-white text-[13px] font-bold px-4 py-2 rounded hover:bg-[#333333] active:bg-[#000000] transition-colors cursor-pointer whitespace-nowrap" type="button">
+          Bandingkan Partner -&gt;
+        </button>
+</div>
+</div>
+</main>
+</body>
+</html>

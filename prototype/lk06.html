@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Partner Aktif Tanpa MoU — Kepala Lembaga WU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=3">
+  <link rel="stylesheet" href="css/components.css?v=3">
+  <link rel="stylesheet" href="css/lk.css?v=3">
+  <script src="js/config.js?v=3"></script>
+</head>
+<body data-screen="LK06.1">
+  <div class="app-shell">
+    <div id="wu-sidebar-mount"></div>
+
+    <main class="main-content">
+      <div class="page-container">
+        <header class="page-header">
+          <h1 class="page-title">Partner Aktif Tanpa MoU</h1>
+          <p class="page-subtitle">Identifikasi mitra luar negeri yang aktif menyelenggarakan kegiatan tanpa payung hukum MoU yang berlaku.</p>
+        </header>
+
+        <!-- Filter Bar -->
+        <search class="filter-card" aria-label="Pencarian dan penyaringan partner aktif tanpa MoU">
+          <form id="lk06-filter-form" class="filter-row" novalidate>
+            <div class="filter-field filter-field--search">
+              <label for="lk06-search" class="visually-hidden">Cari nama partner</label>
+              <div class="input-search-wrap">
+                <span class="input-search-wrap__icon" id="lk06-search-icon"></span>
+                <input
+                  type="search"
+                  id="lk06-search"
+                  class="form-input form-input--search"
+                  placeholder="Cari nama partner..."
+                  autocomplete="off"
+                >
+              </div>
+            </div>
+            <div class="filter-field">
+              <label for="lk06-periode" class="visually-hidden">Filter Tahun Akademik</label>
+              <select id="lk06-periode" class="form-select tabular-nums">
+                <option value="2026/2027">T.A.: 2026/2027</option>
+                <option value="2025/2026">T.A.: 2025/2026</option>
+                <option value="2024/2025">T.A.: 2024/2025</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="lk06-negara" class="visually-hidden">Filter Negara</label>
+              <select id="lk06-negara" class="form-select">
+                <option value="">Semua Negara</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="lk06-prodi" class="visually-hidden">Filter Program Studi</label>
+              <select id="lk06-prodi" class="form-select">
+                <option value="">Semua Program Studi</option>
+              </select>
+            </div>
+            <button type="button" id="lk06-reset" class="btn btn--outline">
+              <span id="lk06-reset-icon"></span>
+              <span>Reset Filter</span>
+            </button>
+          </form>
+        </search>
+
+        <!-- Partner Tanpa MoU Table -->
+        <section class="table-card" aria-labelledby="lk06-caption">
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="lk06-caption">
+            <table class="data-table">
+              <caption id="lk06-caption" class="visually-hidden">Daftar partner aktif tanpa payung hukum MoU</caption>
+              <thead>
+                <tr>
+                  <th scope="col" style="width:24%;">Nama Partner</th>
+                  <th scope="col" style="width:14%;">Negara</th>
+                  <th scope="col" style="width:16%;">Riwayat MoU</th>
+                  <th scope="col" style="width:14%;">Jumlah Kegiatan</th>
+                  <th scope="col" style="width:21%;">Prodi WU Terlibat</th>
+                  <th scope="col" class="data-table__actions-col" style="width:11%;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="lk06-tbody"></tbody>
+            </table>
+          </div>
+          <div id="lk06-empty" hidden></div>
+        </section>
+
+        <footer id="lk06-pagination" class="pagination-bar"></footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- LK06.2 Side Drawer Evaluasi Tindak Lanjut Partner -->
+  <dialog id="lk06-drawer" class="side-drawer" closedby="any" aria-labelledby="lk06-drawer-title">
+    <div class="side-drawer__header">
+      <div>
+        <div class="page-header__title-row" style="gap:10px;">
+          <h1 id="lk06-drawer-title" class="side-drawer__title"></h1>
+          <span class="status-pill status-pill--danger">Perlu Tindak Lanjut</span>
+        </div>
+        <p class="lk-drawer-subtitle" id="lk06-drawer-subtitle"></p>
+      </div>
+      <button type="button" id="lk06-drawer-close" class="icon-close-btn" aria-label="Tutup evaluasi partner tanpa MoU" autofocus></button>
+    </div>
+    <div class="side-drawer__body" id="lk06-drawer-body"></div>
+  </dialog>
+
+  <script src="js/icons.js?v=3"></script>
+  <script src="js/common.js?v=3"></script>
+  <script src="js/lk-sidebar.js?v=3"></script>
+  <script src="js/lk-data.js?v=3"></script>
+  <script src="js/tracker.js?v=3"></script>
+  <script src="js/lk06.js?v=3"></script>
+</body>
+</html>

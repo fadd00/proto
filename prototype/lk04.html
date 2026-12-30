@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analisis Jenis Kegiatan Kerja Sama — Kepala Lembaga WU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=3">
+  <link rel="stylesheet" href="css/components.css?v=3">
+  <link rel="stylesheet" href="css/lk.css?v=3">
+  <script src="js/config.js?v=3"></script>
+</head>
+<body data-screen="LK04.1">
+  <div class="app-shell">
+    <div id="wu-sidebar-mount"></div>
+
+    <main class="main-content">
+      <div class="page-container">
+        <header class="page-header page-header--row">
+          <div class="page-header__left">
+            <h1 class="page-title">Analisis Jenis Kegiatan Kerja Sama</h1>
+            <p class="page-subtitle">Distribusi frekuensi pelaksanaan kegiatan kerja sama internasional berdasarkan 8 kategori baku Westbridge University.</p>
+          </div>
+          <div>
+            <label for="lk04-periode-top" class="visually-hidden">Pilih Periode Akademik</label>
+            <select id="lk04-periode-top" class="form-select header-period-select tabular-nums">
+              <option value="2026/2027">Periode: 2026/2027</option>
+              <option value="2025/2026">Periode: 2025/2026</option>
+              <option value="2024/2025">Periode: 2024/2025</option>
+            </select>
+          </div>
+        </header>
+
+        <!-- 8-Bar Horizontal Frequency Chart Card -->
+        <section class="section-card" aria-labelledby="lk04-chart-title">
+          <div class="section-card__header">
+            <h2 id="lk04-chart-title" class="section-card__title">FREKUENSI PELAKSANAAN PER 8 JENIS KEGIATAN</h2>
+            <span class="section-card__meta tabular-nums">Total: 60 kegiatan Published · Klik kategori untuk memfilter</span>
+          </div>
+          <div class="section-card__body">
+            <div id="lk04-bar-chart" class="lk-bar-list" role="group" aria-label="Grafik frekuensi 8 jenis kegiatan"></div>
+          </div>
+        </section>
+
+        <!-- Filter Bar -->
+        <search class="filter-card" aria-label="Penyaringan daftar kegiatan">
+          <form id="lk04-filter-form" class="filter-row" novalidate>
+            <div class="filter-field">
+              <label for="lk04-partner" class="visually-hidden">Filter Partner</label>
+              <select id="lk04-partner" class="form-select">
+                <option value="">Semua Partner</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="lk04-prodi" class="visually-hidden">Filter Prodi</label>
+              <select id="lk04-prodi" class="form-select">
+                <option value="">Semua Prodi</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="lk04-negara" class="visually-hidden">Filter Negara</label>
+              <select id="lk04-negara" class="form-select">
+                <option value="">Semua Negara</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="lk04-periode" class="visually-hidden">Filter Periode</label>
+              <select id="lk04-periode" class="form-select tabular-nums">
+                <option value="">Semua Periode</option>
+                <option value="2026/2027">2026/2027</option>
+                <option value="2025/2026">2025/2026</option>
+                <option value="2024/2025">2024/2025</option>
+              </select>
+            </div>
+            <button type="button" id="lk04-reset" class="btn btn--outline">
+              <span id="lk04-reset-icon"></span>
+              <span>Reset Filter</span>
+            </button>
+          </form>
+        </search>
+
+        <!-- Activity Table -->
+        <section class="table-card" aria-labelledby="lk04-caption">
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="lk04-caption">
+            <table class="data-table">
+              <caption id="lk04-caption" class="visually-hidden">Daftar kegiatan berdasarkan jenis kegiatan terpilih</caption>
+              <thead>
+                <tr>
+                  <th scope="col" style="width:29%;">Nama Kegiatan</th>
+                  <th scope="col" style="width:23%;">Partner</th>
+                  <th scope="col" style="width:16%;">Prodi Pelaksana</th>
+                  <th scope="col" style="width:12%;">Negara</th>
+                  <th scope="col" style="width:11%;">Tanggal</th>
+                  <th scope="col" class="data-table__actions-col" style="width:9%;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="lk04-tbody"></tbody>
+            </table>
+          </div>
+          <div id="lk04-empty" hidden></div>
+        </section>
+
+        <footer id="lk04-pagination" class="pagination-bar"></footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- LK04.2 Side Drawer Detail Kegiatan Kerja Sama -->
+  <dialog id="lk04-drawer" class="side-drawer" closedby="any" aria-labelledby="lk04-drawer-title">
+    <div class="side-drawer__header">
+      <div>
+        <p class="lk-drawer-eyebrow">DETAIL KEGIATAN KERJA SAMA</p>
+        <h1 id="lk04-drawer-title" class="side-drawer__title"></h1>
+        <div class="side-drawer__meta" id="lk04-drawer-pill"></div>
+      </div>
+      <button type="button" id="lk04-drawer-close" class="icon-close-btn" aria-label="Tutup detail kegiatan kerja sama" autofocus></button>
+    </div>
+    <div class="side-drawer__body" id="lk04-drawer-body"></div>
+  </dialog>
+
+  <script src="js/icons.js?v=3"></script>
+  <script src="js/common.js?v=3"></script>
+  <script src="js/lk-sidebar.js?v=3"></script>
+  <script src="js/lk-data.js?v=3"></script>
+  <script src="js/tracker.js?v=3"></script>
+  <script src="js/lk04.js?v=3"></script>
+</body>
+</html>

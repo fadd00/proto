@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moderator Testing Hub — UCP 3 Westbridge University</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="js/config.js"></script>
+  <style>
+    .hub-wrap { max-width: 1180px; margin: 0 auto; padding: 32px 24px 64px; display: flex; flex-direction: column; gap: 24px; }
+    .hub-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .screen-pill-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .screen-stat-card { border: 1px solid var(--color-neutral-200); border-radius: 12px; padding: 14px; background: #fff; display: flex; flex-direction: column; gap: 8px; }
+    .screen-stat-card__top { display: flex; justify-content: space-between; align-items: center; }
+    @media (max-width: 900px) { .hub-grid, .screen-pill-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body data-screen="HUB" data-no-track="1" data-no-hud="1">
+  <main class="hub-wrap">
+    <header class="page-header page-header--row">
+      <div class="page-header__left">
+        <div style="display:flex;gap:16px;flex-wrap:wrap;">
+          <a href="k01.html" class="back-link">← Prototype Ketua Prodi (K01–K05)</a>
+          <a href="lk01.html" class="back-link">Buka Prototype Kepala Lembaga (LK01–LK06) →</a>
+        </div>
+        <h1 class="page-title">Moderator Testing Hub — UCP 3 (K01–K03)</h1>
+        <p class="page-subtitle">Pusat kendali sesi user testing, integrasi Microsoft Clarity, rekap Time Success, Error/Dead-Click Rate, Local Heatmap, dan skor SEQ/SUS.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:16px;">
+        <a href="evaluasi.html" class="btn btn--outline-primary">Buka Kuesioner SEQ &amp; SUS</a>
+        <button type="button" id="hub-export-csv" class="btn btn--primary">Export CSV</button>
+        <button type="button" id="hub-export-json" class="btn btn--outline">Export JSON</button>
+      </div>
+    </header>
+
+    <div class="hub-grid">
+      <!-- Card A: Mulai Sesi Tester Baru -->
+      <section class="section-card">
+        <div class="section-card__header">
+          <h2 class="section-card__title">1. MULAI SESI TESTER BARU</h2>
+        </div>
+        <div class="section-card__body">
+          <div class="form-grid form-grid--2">
+            <div class="form-group">
+              <label for="hub-tester-name" class="form-group__label">Nama Tester</label>
+              <input type="text" id="hub-tester-name" class="form-input" placeholder="Mis. Dr. Ahmad Fauzi">
+            </div>
+            <div class="form-group">
+              <label for="hub-tester-role" class="form-group__label">Peran Tester</label>
+              <select id="hub-tester-role" class="form-select">
+                <option value="Dosen TI UMY">Dosen TI UMY</option>
+                <option value="Instruktur TI UMY">Instruktur TI UMY</option>
+              </select>
+            </div>
+          </div>
+          <label class="compare-checkbox">
+            <input type="checkbox" id="hub-open-hud" checked>
+            <span>Tampilkan Moderator HUD di pojok kanan bawah (juga bisa toggle via <code>Ctrl + Shift + M</code>)</span>
+          </label>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" id="hub-start-session" class="btn btn--primary">Mulai Sesi &amp; Buka K01.1 →</button>
+            <button type="button" id="hub-reset-demo" class="btn btn--outline">Reset State Demo (K03/K05)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card B: Konfigurasi Microsoft Clarity -->
+      <section class="section-card">
+        <div class="section-card__header">
+          <h2 class="section-card__title">2. INTEGRASI MICROSOFT CLARITY</h2>
+          <span id="hub-clarity-pill"></span>
+        </div>
+        <div class="section-card__body">
+          <div class="form-group">
+            <label for="hub-clarity-id" class="form-group__label">Microsoft Clarity Project ID</label>
+            <div style="display:flex;gap:8px;">
+              <input type="text" id="hub-clarity-id" class="form-input" placeholder="Contoh: p9x8k2m4qr (atau isi di js/config.js)">
+              <button type="button" id="hub-save-clarity" class="btn btn--outline-primary">Simpan ID</button>
+            </div>
+          </div>
+          <p class="page-subtitle" style="font-size:0.78rem;">
+            <strong>Catatan Deployment:</strong> Deploy folder <code>prototype/</code> ke <strong>Vercel / GitHub Pages / Netlify</strong> (HTTPS) agar script Clarity aktif merekam <em>Click Heatmap</em>, <em>Dead Clicks</em>, dan <em>Session Replay</em> terpisah di setiap rute <code>/k01.html</code> – <code>/k04.html</code>.
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Card C: Rekap Metrik Kuantitatif Semua Sesi -->
+    <section class="section-card">
+      <div class="section-card__header">
+        <h2 class="section-card__title">3. REKAP METRIK KUANTITATIF USER TESTING (SIAP SALIN KE LAPORAN POIN 5)</h2>
+        <button type="button" id="hub-clear-data" class="btn btn--danger-soft btn--sm">Hapus Semua Log Uji</button>
+      </div>
+      <div class="section-card__body">
+        <div class="table-card" style="box-shadow:none;">
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Tabel rekap metrik testing">
+            <table class="data-table data-table--compact">
+              <thead>
+                <tr>
+                  <th>Tester</th>
+                  <th>T1 Time / Err / SEQ</th>
+                  <th>T2 Time / Err / SEQ</th>
+                  <th>T3 Time / Err / SEQ</th>
+                  <th>Dead Click Rate</th>
+                  <th>SUS Score</th>
+                  <th>Catatan</th>
+                </tr>
+              </thead>
+              <tbody id="hub-sessions-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Card D: Local Click Heatmap Backup per Layar -->
+    <section class="section-card">
+      <div class="section-card__header">
+        <h2 class="section-card__title">4. CADANGAN HEATMAP LOKAL PER LAYAR (JIKA CLARITY MASIH SYNC)</h2>
+        <span class="section-card__meta">Klik tombol di bawah untuk membuka halaman + overlay heatmap</span>
+      </div>
+      <div class="section-card__body">
+        <div class="screen-pill-grid" id="hub-screens-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/tracker.js"></script>
+  <script>
+    (function () {
+      const SCREENS = [
+        { id: 'K01.1', label: 'K01.1 Daftar MoU', href: 'k01.html' },
+        { id: 'K02.1', label: 'K02.1 Referensi Kegiatan', href: 'k02.html' },
+        { id: 'K02.2', label: 'K02.2 Detail Kegiatan', href: 'k02-detail.html?id=keg-01' },
+        { id: 'K03.1', label: 'K03.1 Eksplorasi Partner', href: 'k03.html' },
+        { id: 'K03.2', label: 'K03.2 Matriks Komparasi', href: 'k03-matrix.html' },
+        { id: 'K04.1', label: 'K04.1 Profil Partner', href: 'k04.html?partner=ntu' },
+      ];
+
+      function renderHub() {
+        const clarityId = window.WU_CONFIG.CLARITY_PROJECT_ID || localStorage.getItem('wu_clarity_project_id') || '';
+        document.getElementById('hub-clarity-id').value = clarityId;
+        const isHttps = window.location.protocol === 'https:';
+        const pillHtml = clarityId
+          ? isHttps
+            ? WU_UI.renderStatusPill('Aktif')
+            : '<span class="status-pill status-pill--warning">ID Siap · Perlu HTTPS</span>'
+          : WU_UI.renderStatusPill('Belum Ada MoU').replace('Belum Ada MoU', 'ID Belum Diisi');
+        document.getElementById('hub-clarity-pill').innerHTML = pillHtml;
+
+        const store = WU_TRACKER.loadStore();
+        const sessions = store.sessions || [];
+        const tbody = document.getElementById('hub-sessions-tbody');
+
+        if (sessions.length === 0) {
+          tbody.innerHTML =
+            '<tr><td colspan="7" class="data-table__muted-cell" style="text-align:center;padding:24px;">Belum ada sesi terekam. Klik "Mulai Sesi &amp; Buka K01.1" di atas untuk memulai.</td></tr>';
+        } else {
+          const fmtTask = (t) => {
+            const dur = t.durationSec !== null ? `${t.durationSec}s` : '—';
+            const err = (t.deadClicks || 0) + (t.manualErrors || 0);
+            const seq = t.seq !== null ? `SEQ ${t.seq}` : 'SEQ —';
+            return `${dur} · ${err} err · ${seq}`;
+          };
+
+          const rows = sessions
+            .map((s) => {
+              const totalClicks = (s.clicks || []).length;
+              const deadClicks = (s.clicks || []).filter((c) => c.dead).length;
+              const rate = totalClicks > 0 ? ((deadClicks / totalClicks) * 100).toFixed(1) + '%' : '0%';
+              return `
+                <tr>
+                  <td>
+                    <span class="cell-stack-title">${WU_UI.escapeHtml(s.testerName)}</span>
+                    <span class="cell-stack-sub">${WU_UI.escapeHtml(s.testerRole)}</span>
+                  </td>
+                  <td class="tabular-nums">${fmtTask(s.tasks.T1)}</td>
+                  <td class="tabular-nums">${fmtTask(s.tasks.T2)}</td>
+                  <td class="tabular-nums">${fmtTask(s.tasks.T3)}</td>
+                  <td class="tabular-nums">${deadClicks}/${totalClicks} (${rate})</td>
+                  <td class="tabular-nums" style="font-weight:700;">${s.susScore !== null ? s.susScore : '—'}</td>
+                  <td class="data-table__muted-cell">${WU_UI.escapeHtml((s.notes || '—').slice(0, 70))}</td>
+                </tr>
+              `;
+            })
+            .join('');
+
+          const avg = (arr) => {
+            const valid = arr.filter((v) => typeof v === 'number' && !Number.isNaN(v));
+            return valid.length ? (valid.reduce((a, b) => a + b, 0) / valid.length).toFixed(1) : '—';
+          };
+
+          const summaryRow = `
+            <tr style="background:var(--color-primary-50);font-weight:600;">
+              <td>Rata-Rata (${sessions.length} Sesi)</td>
+              <td class="tabular-nums">${avg(sessions.map((s) => s.tasks.T1.durationSec))}s · SEQ ${avg(sessions.map((s) => s.tasks.T1.seq))}</td>
+              <td class="tabular-nums">${avg(sessions.map((s) => s.tasks.T2.durationSec))}s · SEQ ${avg(sessions.map((s) => s.tasks.T2.seq))}</td>
+              <td class="tabular-nums">${avg(sessions.map((s) => s.tasks.T3.durationSec))}s · SEQ ${avg(sessions.map((s) => s.tasks.T3.seq))}</td>
+              <td class="tabular-nums">—</td>
+              <td class="tabular-nums">${avg(sessions.map((s) => s.susScore))}</td>
+              <td>—</td>
+            </tr>
+          `;
+          tbody.innerHTML = rows + summaryRow;
+        }
+
+        const allClicks = sessions.flatMap((s) => s.clicks || []);
+        const grid = document.getElementById('hub-screens-grid');
+        grid.innerHTML = SCREENS.map((sc) => {
+          const scClicks = allClicks.filter((c) => c.screen === sc.id);
+          const scDead = scClicks.filter((c) => c.dead).length;
+          return `
+            <div class="screen-stat-card">
+              <div class="screen-stat-card__top">
+                <strong style="font-size:0.875rem;">${sc.label}</strong>
+                <span class="taxonomy-tag tabular-nums">${scClicks.length} klik</span>
+              </div>
+              <div style="font-size:0.75rem;color:var(--color-neutral-500);" class="tabular-nums">Dead clicks: ${scDead}</div>
+              <a href="${sc.href}" class="btn btn--outline btn--sm" data-open-hm="1">Buka Layar →</a>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        renderHub();
+
+        document.getElementById('hub-save-clarity').addEventListener('click', () => {
+          const id = document.getElementById('hub-clarity-id').value.trim();
+          localStorage.setItem('wu_clarity_project_id', id);
+          WU_UI.showToast(id ? `Clarity Project ID "${id}" tersimpan.` : 'Clarity Project ID dihapus.');
+          renderHub();
+        });
+
+        document.getElementById('hub-start-session').addEventListener('click', () => {
+          const name = document.getElementById('hub-tester-name').value.trim() || 'Tester Baru';
+          const role = document.getElementById('hub-tester-role').value;
+          const showHud = document.getElementById('hub-open-hud').checked;
+          WU_TRACKER.createSession(name, role);
+          WU_DATA.saveCompareSelection([]);
+          WU_TRACKER.setHudOpen(showHud);
+          window.location.href = 'k01.html';
+        });
+
+        document.getElementById('hub-reset-demo').addEventListener('click', () => {
+          WU_DATA.saveCompareSelection([]);
+          WU_DATA.resetK05Reports();
+          WU_UI.showToast('Pilihan komparasi K03 dan arsip K05 dikembalikan ke kondisi awal.');
+        });
+
+        document.getElementById('hub-export-csv').addEventListener('click', () => WU_TRACKER.exportCSV());
+        document.getElementById('hub-export-json').addEventListener('click', () => WU_TRACKER.exportJSON());
+        document.getElementById('hub-clear-data').addEventListener('click', () => {
+          if (confirm('Hapus seluruh data sesi testing di browser ini? Pastikan sudah Export CSV/JSON terlebih dahulu.')) {
+            WU_TRACKER.clearAllData();
+            renderHub();
+            WU_UI.showToast('Seluruh log testing berhasil dihapus.');
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

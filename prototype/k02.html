@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Referensi Kegiatan Kerja Sama — Sistem Internasionalisasi WU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=2">
+  <link rel="stylesheet" href="css/components.css?v=2">
+  <script src="js/config.js?v=2"></script>
+</head>
+<body data-screen="K02.1">
+  <div class="app-shell">
+    <div id="wu-sidebar-mount"></div>
+
+    <main class="main-content">
+      <div class="page-container">
+        <!-- Page Header + Published Notice Banner (AC 6) -->
+        <header class="page-header" style="gap:12px;">
+          <h1 class="page-title">Referensi Kegiatan Kerja Sama</h1>
+          <div class="info-banner" role="note">
+            <span>Hanya menampilkan kegiatan kerja sama berstatus <strong>Published</strong> dari seluruh program studi di Westbridge University sebagai referensi program.</span>
+          </div>
+        </header>
+
+        <!-- Search & 5-Criteria Filter Bar (AC 3) -->
+        <search class="filter-card" aria-label="Pencarian dan penyaringan kegiatan kerja sama">
+          <form id="k02-filter-form" class="filter-row filter-row--k02" novalidate>
+            <div class="filter-field filter-field--search">
+              <label for="k02-search" class="visually-hidden">Cari Partner atau Kegiatan</label>
+              <div class="input-search-wrap">
+                <span class="input-search-wrap__icon" id="k02-search-icon"></span>
+                <input
+                  type="search"
+                  id="k02-search"
+                  name="q"
+                  class="form-input form-input--search"
+                  placeholder="Cari Partner atau Kegiatan..."
+                  autocomplete="off"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  enterkeyhint="search"
+                  data-track="k02-search"
+                >
+              </div>
+            </div>
+
+            <div class="filter-field">
+              <label for="k02-prodi" class="visually-hidden">Filter Prodi Pelaksana</label>
+              <select id="k02-prodi" name="prodi" class="form-select" data-track="k02-filter-prodi">
+                <option value="">Semua Prodi</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="k02-negara" class="visually-hidden">Filter Negara</label>
+              <select id="k02-negara" name="negara" class="form-select" data-track="k02-filter-negara">
+                <option value="">Semua Negara</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="k02-jenis" class="visually-hidden">Filter Jenis Kegiatan</label>
+              <select id="k02-jenis" name="jenis" class="form-select" data-track="k02-filter-jenis">
+                <option value="">Semua Jenis</option>
+              </select>
+            </div>
+
+            <!-- K02.1c Custom Popover Periode Dropdown (Native Popover API) -->
+            <div class="filter-field filter-field--periode">
+              <span id="periode-label-sr" class="visually-hidden">Filter Periode Pelaksanaan</span>
+              <button
+                type="button"
+                id="periode-trigger"
+                class="popover-trigger"
+                popovertarget="periode-popover"
+                aria-expanded="false"
+                aria-labelledby="periode-label-sr periode-trigger-text"
+                data-track="k02-filter-periode-trigger"
+              >
+                <span class="popover-trigger__label tabular-nums" id="periode-trigger-text">Semua Periode</span>
+                <span id="periode-chevron"></span>
+              </button>
+              <div id="periode-popover" popover="auto" class="wu-popover" aria-label="Pilih Periode Pelaksanaan">
+                <div id="periode-options-list"></div>
+              </div>
+            </div>
+
+            <button type="button" id="k02-reset" class="btn btn--outline" data-track="k02-reset-filter">
+              <span id="k02-reset-icon"></span>
+              <span>Reset Filter</span>
+            </button>
+          </form>
+        </search>
+
+        <!-- Active Filter Chips -->
+        <div id="k02-active-filters" class="active-filters-bar" hidden aria-live="polite"></div>
+
+        <!-- Data Table -->
+        <section class="table-card" aria-labelledby="k02-table-caption">
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="k02-table-caption">
+            <table class="data-table">
+              <caption id="k02-table-caption" class="visually-hidden">Daftar referensi kegiatan kerja sama berstatus Published</caption>
+              <thead>
+                <tr>
+                  <th scope="col" style="width:24%;">Nama Kegiatan</th>
+                  <th scope="col" style="width:13%;">Prodi Pelaksana</th>
+                  <th scope="col" style="width:19%;">Partner</th>
+                  <th scope="col" style="width:10%;">Negara</th>
+                  <th scope="col" style="width:17%;">Jenis Kegiatan</th>
+                  <th scope="col" style="width:10%;">Tanggal</th>
+                  <th scope="col" class="data-table__actions-col" style="width:7%;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="k02-tbody"></tbody>
+            </table>
+          </div>
+          <div id="k02-empty" hidden></div>
+        </section>
+
+        <!-- Pagination Footer -->
+        <footer id="k02-pagination" class="pagination-bar"></footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/icons.js?v=2"></script>
+  <script src="js/data.js?v=2"></script>
+  <script src="js/common.js?v=2"></script>
+  <script src="js/sidebar.js?v=2"></script>
+  <script src="js/mou-drawer.js?v=2"></script>
+  <script src="js/tracker.js?v=2"></script>
+  <script src="js/k02.js?v=2"></script>
+</body>
+</html>

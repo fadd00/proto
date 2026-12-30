@@ -1,0 +1,329 @@
+/* ==========================================================================
+   Westbridge University (WU) — Kepala Lembaga Kerjasama (LK01–LK06) Styles
+   Monitoring KPIs, Warning Callouts, Tabs, 8-Bar Horizontal Chart, Drawers
+   ========================================================================== */
+
+/* Semantic Danger Pill (Perlu Tindak Lanjut) */
+.status-pill--danger {
+  background-color: var(--color-error-50);
+  border: 1px solid var(--color-error-200);
+  color: var(--color-error-800);
+}
+
+/* Header Period Select Control */
+.header-period-select {
+  width: auto;
+  min-width: 196px;
+  font-weight: 500;
+}
+
+/* --- 3-Column KPI Stat Cards (LK01.1 & LK02.1) --- */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.kpi-card {
+  background-color: var(--color-neutral-0);
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kpi-card__label {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--color-neutral-500);
+}
+
+.kpi-card__metric {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  line-height: 1.15;
+}
+
+.kpi-card__value {
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-neutral-900);
+}
+
+.kpi-card__unit {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--color-neutral-600);
+}
+
+.kpi-card__sub {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--color-neutral-500);
+}
+
+/* --- Warning Alert Callout Banner (LK03.1) --- */
+.warning-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  background-color: var(--color-warning-50);
+  border: 1px solid var(--color-warning-200);
+  border-radius: var(--radius-lg);
+  flex-wrap: wrap;
+}
+
+.warning-banner__left {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.warning-banner__icon {
+  color: var(--color-warning-600);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.warning-banner__title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-warning-800);
+}
+
+.warning-banner__desc {
+  margin: 2px 0 0;
+  font-size: 0.8125rem;
+  color: var(--color-warning-800);
+  line-height: 1.45;
+}
+
+/* --- Tab Bar (LK03.1) --- */
+.lk-tabs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: -8px;
+}
+
+.lk-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-neutral-300);
+  background-color: var(--color-neutral-0);
+  color: var(--color-neutral-800);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.lk-tab:hover:not(.lk-tab--active) {
+  background-color: var(--color-neutral-50);
+  border-color: var(--color-neutral-400);
+}
+
+.lk-tab--active {
+  background-color: var(--color-primary-50);
+  border-color: var(--color-primary-600);
+  color: var(--color-primary-600);
+  font-weight: 600;
+}
+
+/* --- Horizontal 8-Bar Chart Card (LK04.1) --- */
+.lk-bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lk-bar-row {
+  display: grid;
+  grid-template-columns: 245px minmax(0, 1fr) 92px;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 6px 8px;
+  margin: -4px -8px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.lk-bar-row:hover {
+  background-color: var(--color-neutral-50);
+}
+
+.lk-bar-row__label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-neutral-800);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lk-bar-row__track {
+  width: 100%;
+  height: 18px;
+  background-color: var(--color-neutral-100);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.lk-bar-row__fill {
+  height: 100%;
+  background-color: var(--color-secondary-400);
+  border-radius: var(--radius-full);
+  transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms ease;
+}
+
+.lk-bar-row__count {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-neutral-800);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.lk-bar-row--active .lk-bar-row__label,
+.lk-bar-row--active .lk-bar-row__count {
+  color: var(--color-primary-600);
+  font-weight: 700;
+}
+
+.lk-bar-row--active .lk-bar-row__fill {
+  background-color: var(--color-primary-600);
+}
+
+/* --- Side Drawer Cool-Gray Summary Card & Callouts (LK01.2–LK06.2) --- */
+.lk-drawer-eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-neutral-500);
+}
+
+.lk-drawer-subtitle {
+  margin: 6px 0 0;
+  font-size: 0.8125rem;
+  color: var(--color-neutral-600);
+}
+
+.lk-summary-box {
+  background-color: #d6dbe2;
+  border: 1px solid var(--color-neutral-200);
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lk-summary-box__title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-neutral-900);
+}
+
+.lk-summary-box__sub {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--color-neutral-600);
+  line-height: 1.45;
+}
+
+.lk-callout {
+  background-color: var(--color-warning-50);
+  border: 1px solid var(--color-warning-200);
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lk-callout__title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-warning-800);
+}
+
+.lk-callout__body {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-warning-800);
+}
+
+/* Stacked Partner Rows inside LK05.2 Drawer */
+.lk-partner-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lk-partner-row-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background-color: #d6dbe2;
+  border: 1px solid var(--color-neutral-200);
+  border-radius: 12px;
+}
+
+.lk-partner-row-card__name {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-neutral-900);
+}
+
+.lk-partner-row-card__meta {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--color-neutral-600);
+  margin-top: 2px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 960px) {
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+  .lk-bar-row {
+    grid-template-columns: 1fr 80px;
+    gap: 8px;
+  }
+  .lk-bar-row__track {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}

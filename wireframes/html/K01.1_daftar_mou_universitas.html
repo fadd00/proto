@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K01.1 - Daftar MoU Universitas (Final)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #FFFFFF;
+      color: #111111;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    select {
+      background-image: url('data:image/svg+xml;utf8,<svg fill="%23555555" height="18" viewBox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+      background-repeat: no-repeat;
+      background-position: right 8px center;
+      padding-right: 26px !important;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+    }
+  </style>
+</head>
+<body class="bg-white text-[#111111] antialiased">
+  <div class="flex min-h-screen w-full bg-white">
+    <!-- PERSISTENT LEFT VERTICAL SIDEBAR -->
+    <aside class="w-[240px] flex-shrink-0 bg-[#F5F5F5] border-r border-[#CCCCCC] flex flex-col justify-between py-6 min-h-screen">
+      <div>
+        <!-- Identity Section -->
+        <div class="px-5 mb-8">
+          <h2 class="text-sm font-bold text-[#111111] leading-tight">Sistem Internasionalisasi WU</h2>
+          <p class="text-xs text-[#555555] mt-0.5">Westbridge University</p>
+          <div class="mt-3 inline-block">
+            <span class="inline-block text-[11px] font-medium text-[#333333] border border-[#CCCCCC] bg-white px-2.5 py-0.5 rounded-[4px]">
+              Ketua Prodi
+            </span>
+          </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="space-y-1">
+          <!-- Active Menu Item: Daftar MoU -->
+          <a href="#" class="flex items-center px-5 py-2.5 bg-[#E5E5E5] border-l-[3px] border-[#111111] text-[#111111] text-xs font-semibold">
+            Daftar MoU
+          </a>
+          <!-- Menu Item 2 -->
+          <a href="#" class="flex items-center px-5 py-2.5 border-l-[3px] border-transparent text-[#555555] hover:text-[#111111] hover:bg-[#EAEAEA] text-xs font-medium transition-colors">
+            Kegiatan Kerja Sama
+          </a>
+          <!-- Menu Item 3 -->
+          <a href="#" class="flex items-center px-5 py-2.5 border-l-[3px] border-transparent text-[#555555] hover:text-[#111111] hover:bg-[#EAEAEA] text-xs font-medium transition-colors">
+            Eksplorasi Partner
+          </a>
+          <!-- Menu Item 4 -->
+          <a href="#" class="flex items-center px-5 py-2.5 border-l-[3px] border-transparent text-[#555555] hover:text-[#111111] hover:bg-[#EAEAEA] text-xs font-medium transition-colors">
+            Laporan Prodi Saya
+          </a>
+        </nav>
+      </div>
+
+      <!-- Clean bottom wireframe anchor -->
+      <div class="px-5 text-[10px] text-[#888888]">
+        © Westbridge University
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-1 min-w-0 p-8 box-border bg-white flex flex-col">
+      <!-- 1. Page Header -->
+      <header class="mb-6">
+        <h1 class="text-2xl font-bold tracking-tight text-[#111111]">Daftar MoU Universitas</h1>
+        <p class="text-xs text-[#555555] mt-1">Daftar dokumen kerja sama (MoU) yang dimiliki Westbridge University.</p>
+      </header>
+
+      <!-- 2. Search & Filter Bar (Single Row, Zero Truncation) -->
+      <section class="bg-[#FAFAFA] border border-[#CCCCCC] rounded-[4px] p-3 mb-6">
+        <div class="flex items-center gap-2.5 w-full">
+          <!-- Search input -->
+          <div class="relative" style="flex: 1.6; min-width: 0;">
+            <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-[#555555]">
+              <svg class="w-3.5 h-3.5 stroke-current" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </div>
+            <input 
+              type="text" 
+              placeholder="Cari berdasarkan Nama Partner..." 
+              class="w-full bg-white border border-[#CCCCCC] rounded-[4px] pl-8 pr-3 py-1.5 text-xs text-[#111111] placeholder-[#777777] focus:outline-none focus:border-[#111111]"
+            />
+          </div>
+
+          <!-- Dropdown 1: Semua Negara -->
+          <div style="flex: 0.9; min-width: 0;">
+            <select class="w-full bg-white border border-[#CCCCCC] rounded-[4px] px-2.5 py-1.5 text-xs text-[#111111] focus:outline-none focus:border-[#111111] cursor-pointer">
+              <option selected>Semua Negara</option>
+              <option>Singapura</option>
+              <option>Jepang</option>
+              <option>Malaysia</option>
+              <option>Jerman</option>
+              <option>Australia</option>
+              <option>Korea Selatan</option>
+            </select>
+          </div>
+
+          <!-- Dropdown 2: Semua Ruang Lingkup (FULL visible text, 0 ellipsis) -->
+          <div style="flex: 1.5; min-width: 0;">
+            <select class="w-full bg-white border border-[#CCCCCC] rounded-[4px] px-2.5 py-1.5 text-xs text-[#111111] focus:outline-none focus:border-[#111111] cursor-pointer whitespace-nowrap">
+              <option selected>Semua Ruang Lingkup</option>
+              <option>Pertukaran Mahasiswa, Dosen, dan Riset Bersama</option>
+              <option>Riset Bersama dan Publikasi Ilmiah</option>
+              <option>Pertukaran Mahasiswa dan Program Musim Panas</option>
+              <option>Pertukaran Dosen dan Seminar Internasional</option>
+              <option>Kuliah Tamu, Pengabdian Masyarakat, dan Riset</option>
+              <option>Pertukaran Mahasiswa dan Riset Teknologi</option>
+            </select>
+          </div>
+
+          <!-- Dropdown 3: Semua Status -->
+          <div style="flex: 0.9; min-width: 0;">
+            <select class="w-full bg-white border border-[#CCCCCC] rounded-[4px] px-2.5 py-1.5 text-xs text-[#111111] focus:outline-none focus:border-[#111111] cursor-pointer">
+              <option selected>Semua Status</option>
+              <option>Aktif</option>
+              <option>Berakhir</option>
+            </select>
+          </div>
+
+          <!-- Reset Filter Button -->
+          <div class="flex-shrink-0">
+            <button type="button" class="bg-white border border-[#CCCCCC] hover:bg-[#EAEAEA] active:bg-[#DFDFDF] text-[#111111] text-xs font-medium px-3.5 py-1.5 rounded-[4px] whitespace-nowrap transition-colors">
+              Reset Filter
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Data Table (7 Columns, 100% Width) -->
+      <div class="w-full border border-[#CCCCCC] rounded-[4px] overflow-hidden mb-5">
+        <table class="w-full border-collapse text-left text-xs">
+          <thead>
+            <tr class="bg-[#F5F5F5] border-b border-[#CCCCCC] text-[#111111] font-semibold">
+              <th scope="col" class="py-3 px-3.5 w-[20%]">Nama Partner</th>
+              <th scope="col" class="py-3 px-3 w-[10%]">Negara</th>
+              <th scope="col" class="py-3 px-3.5 w-[29%]">Ruang Lingkup Kerja Sama</th>
+              <th scope="col" class="py-3 px-3 w-[10%]">Tanggal Mulai</th>
+              <th scope="col" class="py-3 px-3 w-[11%]">Tanggal Berakhir</th>
+              <th scope="col" class="py-3 px-3 w-[11%]">Status Masa Berlaku</th>
+              <th scope="col" class="py-3 px-3.5 w-[9%] text-right whitespace-nowrap">Aksi</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#CCCCCC] bg-white">
+            <!-- Row 1: NTU -->
+            <tr class="hover:bg-[#FAFAFA] transition-colors">
+              <td class="py-3.5 px-3.5 font-semibold text-[#111111] align-middle">
+                Nanyang Technological University
+              </td>
+              <td class="py-3.5 px-3 text-[#333333] align-middle">Singapura</td>
+              <td class="py-3.5 px-3.5 text-[#555555] align-middle leading-relaxed">
+                Pertukaran Mahasiswa, Dosen, dan Riset Bersama
+              </td>
+              <td class="py-3.5 px-3 text-[#333333] align-middle font-mono text-[11px]">15/08/2023</td>
+              <td class="py-3.5 px-3 text-[#333333] align-middle font-mono text-[11px]">14/08/2028</td>
+              <td class="py-3.5 px-3 align-middle">
+                <span class="inline-block bg-[#222222] text-white text-[10px] font-semibold px-2.5 py-0.5 rounded-[4px]">
+                  Aktif
+                </span>
+              </td>
+              <td class="py-3.5 px-3.5 text-right align-middle whitespace-nowrap">
+                <a href="#" class="text-[#111111] underline hover:text-[#555555] font-medium whitespace-nowrap">Lihat Detail</a>
+              </td>
+            </tr>
+
+            <!-- Row 2: Kyoto University -->
+            <tr class="hover:bg-[#FAFAFA] transition-colors">
+              <td class="py-3.5 px-3.5 font-semibold text-[#111111] align-middle">
+                Kyoto University
+              </td>
+              <td class="py-3.5 px-3 text-[#333333] align-middle">Jepang</td>
+              <td class="py-3.5 px-3.5 text-[#555555] align-middle leading-relaxed">
+                Riset Bersama dan Publikasi Ilmiah
+              </td>
+              <td class="py-3.5 px-3 text-[#333333] align-middle font-mono text-[11px]">01/03/2024</td>
+              <td class="py-3.5 px-3 text-[#333333] align-middle font-mono text-[11px]">28/02/2029</td>
+              <td class="py-3.5 px-3 align-middle">
+                <span class="inline-block bg-[#222222] text-white text-[10px] font-semibold px-2.5 py-0.5 rounded-[4px]">
+                  Aktif
+                </span>
+              </td>
+              <td class="py-3.5 px-3.5 text-right align-middle whitespace-nowrap">
+                <a href="#" class="text-[#111111] underline hover:text-[#555555] font-medium whitespace-nowrap">Lihat Detail</a>
+              </td>
+            </tr>
+
+            <!-- Row 3: Universiti Malaya -->
+            <tr class="hover:bg-[#FAFAFA] transition-colors">
+              <td class="py-3.5 px-3.5 font-semibold text-[#111111] align-middle">
+                Universiti Malaya
+              </td>
+              <td class="py-3.5 px-3 text-[#333333] align-middle">Malaysia</td>
+              <td class="py-3.5 px-3.5 text-[#555555] align-middle leading-relaxed">
+                Pertukaran Mahasiswa dan Program Musim Panas
+              </td>
+              <td class="py-3.5 px-3 text-[#333333] align-middle font-mono text-[11px]">10/01/2022</td>
+              <td class="py-3.5 px-3 text-[#333333] align-middle font-mono text-[11px]">09/01/2027</td>
+              <td class="py-3.5 px-3 align-middle">
+                <span class="inline-block bg-[#222222] text-white text-[10px] font-semibold px-2.5 py-0.5 rounded-[4px]">
+                  Aktif
+                </span>
+              </td>
+              <td class="py-3.5 px-3.5 text-right align-middle whitespace-nowrap">
+                <a href="#" class="text-[#111111] underline hover:text-[#555555] font-medium whitespace-nowrap">Lihat Detail</a>
+              </td>
+            </tr>
+
+            <!-- Row 4: Technical University of Munich -->
+            <tr class="hover:bg-[#FAFAFA] transition-colors">
+              <td class="py-3.5 px-3.5 font-semibold text-[#111111] align-middle">
+                Technical University of Munich
+              </td>
+              <td class="py-3.5 px-3 text-[#333333] align-middle">Jerman</td>
+              <td class="py-3.5 px-3.5 text-[#555555] align-middle leading-relaxed">
+                Pertukaran Dosen dan Seminar Internasional
+              </td>
+              <td class="py-3.5 px-3 text-[#333333] align-middle font-mono text-[11px]">01/09/2019</td>
+              <td class="py-3.5 px-3 text-[#333333] align-middle font-mono text-[11px]">31/08/2024</td>
+              <td class="py-3.5 px-3 align-middle">
+                <span class="inline-block bg-white border border-[#888888] text-[#555555] text-[10px] font-semibold px-2.5 py-0.5 rounded-[4px]">
+                  Berakhir
+                </span>
+              </td>
+              <td class="py-3.5 px-3.5 text-right align-middle whitespace-nowrap">
+                <a href="#" class="text-[#111111] underline hover:text-[#555555] font-medium whitespace-nowrap">Lihat Detail</a>
+              </td>
+            </tr>
+
+            <!-- Row 5: University of Melbourne -->
+            <tr class="hover:bg-[#FAFAFA] transition-colors">
+              <td class="py-3.5 px-3.5 font-semibold text-[#111111] align-middle">
+                University of Melbourne
+              </td>
+              <td class="py-3.5 px-3 text-[#333333] align-middle">Australia</td>
+              <td class="py-3.5 px-3.5 text-[#555555] align-middle leading-relaxed">
+                Kuliah Tamu, Pengabdian Masyarakat, dan Riset
+              </td>
+              <td class="py-3.5 px-3 text-[#333333] align-middle font-mono text-[11px]">20/06/2023</td>
+              <td class="py-3.5 px-3 text-[#333333] align-middle font-mono text-[11px]">19/06/2028</td>
+              <td class="py-3.5 px-3 align-middle">
+                <span class="inline-block bg-[#222222] text-white text-[10px] font-semibold px-2.5 py-0.5 rounded-[4px]">
+                  Aktif
+                </span>
+              </td>
+              <td class="py-3.5 px-3.5 text-right align-middle whitespace-nowrap">
+                <a href="#" class="text-[#111111] underline hover:text-[#555555] font-medium whitespace-nowrap">Lihat Detail</a>
+              </td>
+            </tr>
+
+            <!-- Row 6: Seoul National University -->
+            <tr class="hover:bg-[#FAFAFA] transition-colors">
+              <td class="py-3.5 px-3.5 font-semibold text-[#111111] align-middle">
+                Seoul National University
+              </td>
+              <td class="py-3.5 px-3 text-[#333333] align-middle">Korea Selatan</td>
+              <td class="py-3.5 px-3.5 text-[#555555] align-middle leading-relaxed">
+                Pertukaran Mahasiswa dan Riset Teknologi
+              </td>
+              <td class="py-3.5 px-3 text-[#333333] align-middle font-mono text-[11px]">12/04/2020</td>
+              <td class="py-3.5 px-3 text-[#333333] align-middle font-mono text-[11px]">11/04/2025</td>
+              <td class="py-3.5 px-3 align-middle">
+                <span class="inline-block bg-white border border-[#888888] text-[#555555] text-[10px] font-semibold px-2.5 py-0.5 rounded-[4px]">
+                  Berakhir
+                </span>
+              </td>
+              <td class="py-3.5 px-3.5 text-right align-middle whitespace-nowrap">
+                <a href="#" class="text-[#111111] underline hover:text-[#555555] font-medium whitespace-nowrap">Lihat Detail</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 4. Simple Pagination Footer -->
+      <footer class="flex items-center justify-between text-xs text-[#555555] pt-1">
+        <div>
+          Menampilkan <span class="font-medium text-[#111111]">1–6</span> dari <span class="font-medium text-[#111111]">24</span> MoU
+        </div>
+        <div class="flex items-center space-x-1.5">
+          <button type="button" class="px-3 py-1.5 border border-[#CCCCCC] rounded-[4px] bg-white text-[#555555] hover:text-[#111111] hover:bg-[#F5F5F5] transition-colors">
+            Sebelumnya
+          </button>
+          <button type="button" class="w-8 py-1.5 border border-[#111111] rounded-[4px] bg-[#111111] text-white font-medium text-center">
+            1
+          </button>
+          <button type="button" class="w-8 py-1.5 border border-[#CCCCCC] rounded-[4px] bg-white text-[#111111] hover:bg-[#F5F5F5] text-center transition-colors">
+            2
+          </button>
+          <button type="button" class="w-8 py-1.5 border border-[#CCCCCC] rounded-[4px] bg-white text-[#111111] hover:bg-[#F5F5F5] text-center transition-colors">
+            3
+          </button>
+          <button type="button" class="w-8 py-1.5 border border-[#CCCCCC] rounded-[4px] bg-white text-[#111111] hover:bg-[#F5F5F5] text-center transition-colors">
+            4
+          </button>
+          <button type="button" class="px-3 py-1.5 border border-[#CCCCCC] rounded-[4px] bg-white text-[#111111] hover:bg-[#F5F5F5] transition-colors">
+            Berikutnya
+          </button>
+        </div>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

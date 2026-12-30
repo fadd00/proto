@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitoring Aktivitas Partner — Kepala Lembaga WU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=3">
+  <link rel="stylesheet" href="css/components.css?v=3">
+  <link rel="stylesheet" href="css/lk.css?v=3">
+  <script src="js/config.js?v=3"></script>
+</head>
+<body data-screen="LK02.1">
+  <div class="app-shell">
+    <div id="wu-sidebar-mount"></div>
+
+    <main class="main-content">
+      <div class="page-container">
+        <header class="page-header page-header--row">
+          <div class="page-header__left">
+            <h1 class="page-title">Monitoring Aktivitas Partner</h1>
+            <p class="page-subtitle">Pantau intensitas kegiatan kerja sama aktif per institusi mitra internasional Westbridge University.</p>
+          </div>
+          <div>
+            <label for="lk02-periode" class="visually-hidden">Pilih Tahun Akademik</label>
+            <select id="lk02-periode" class="form-select header-period-select tabular-nums">
+              <option value="2026/2027">T.A.: 2026/2027</option>
+              <option value="2025/2026">T.A.: 2025/2026</option>
+              <option value="2024/2025">T.A.: 2024/2025</option>
+            </select>
+          </div>
+        </header>
+
+        <!-- 3 KPI Stat Cards -->
+        <section class="kpi-grid" aria-label="Ringkasan KPI Aktivitas Partner">
+          <article class="kpi-card">
+            <p class="kpi-card__label">TOTAL PARTNER</p>
+            <div class="kpi-card__metric">
+              <span class="kpi-card__value tabular-nums">24</span>
+              <span class="kpi-card__unit">partner</span>
+            </div>
+            <p class="kpi-card__sub" id="lk02-kpi-sub">Institusi mitra terdaftar (T.A. 2026/2027)</p>
+          </article>
+          <article class="kpi-card">
+            <p class="kpi-card__label">PARTNER AKTIF</p>
+            <div class="kpi-card__metric">
+              <span class="kpi-card__value tabular-nums">18</span>
+              <span class="kpi-card__unit">partner</span>
+            </div>
+            <p class="kpi-card__sub">Memiliki ≥ 1 kegiatan Published</p>
+          </article>
+          <article class="kpi-card">
+            <p class="kpi-card__label">PARTNER TIDAK AKTIF</p>
+            <div class="kpi-card__metric">
+              <span class="kpi-card__value tabular-nums">6</span>
+              <span class="kpi-card__unit">partner</span>
+            </div>
+            <p class="kpi-card__sub">Belum ada kegiatan pada T.A. berjalan</p>
+          </article>
+        </section>
+
+        <!-- Filter Bar -->
+        <search class="filter-card" aria-label="Pencarian dan penyaringan partner">
+          <form id="lk02-filter-form" class="filter-row" novalidate>
+            <div class="filter-field filter-field--search">
+              <label for="lk02-search" class="visually-hidden">Cari nama institusi partner</label>
+              <div class="input-search-wrap">
+                <span class="input-search-wrap__icon" id="lk02-search-icon"></span>
+                <input
+                  type="search"
+                  id="lk02-search"
+                  class="form-input form-input--search"
+                  placeholder="Cari nama institusi partner..."
+                  autocomplete="off"
+                >
+              </div>
+            </div>
+            <div class="filter-field">
+              <label for="lk02-status" class="visually-hidden">Filter Status Keaktifan</label>
+              <select id="lk02-status" class="form-select">
+                <option value="">Status: Semua Status</option>
+                <option value="Aktif">Aktif</option>
+                <option value="Tidak Aktif">Tidak Aktif</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="lk02-mou" class="visually-hidden">Filter Status MoU</label>
+              <select id="lk02-mou" class="form-select">
+                <option value="">MoU: Semua Status</option>
+                <option value="Aktif">MoU Aktif</option>
+                <option value="Berakhir">MoU Berakhir</option>
+                <option value="Belum Ada MoU">Belum Ada MoU</option>
+              </select>
+            </div>
+            <button type="button" id="lk02-reset" class="btn btn--outline">
+              <span id="lk02-reset-icon"></span>
+              <span>Reset Filter</span>
+            </button>
+          </form>
+        </search>
+
+        <!-- Partner Activity Table -->
+        <section class="table-card" aria-labelledby="lk02-caption">
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="lk02-caption">
+            <table class="data-table">
+              <caption id="lk02-caption" class="visually-hidden">Daftar monitoring aktivitas partner internasional</caption>
+              <thead>
+                <tr>
+                  <th scope="col" style="width:28%;">Nama Partner</th>
+                  <th scope="col" style="width:14%;">Negara</th>
+                  <th scope="col" style="width:17%;">Kegiatan (Published)</th>
+                  <th scope="col" style="width:14%;">Status Keaktifan</th>
+                  <th scope="col" style="width:16%;">Status MoU</th>
+                  <th scope="col" class="data-table__actions-col" style="width:11%;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="lk02-tbody"></tbody>
+            </table>
+          </div>
+          <div id="lk02-empty" hidden></div>
+        </section>
+
+        <footer id="lk02-pagination" class="pagination-bar"></footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- LK02.2 Side Drawer Detail Partner -->
+  <dialog id="lk02-drawer" class="side-drawer" closedby="any" aria-labelledby="lk02-drawer-title">
+    <div class="side-drawer__header">
+      <div>
+        <div class="page-header__title-row" style="gap:10px;">
+          <h1 id="lk02-drawer-title" class="side-drawer__title"></h1>
+          <span id="lk02-drawer-pill"></span>
+        </div>
+        <p class="lk-drawer-subtitle" id="lk02-drawer-subtitle"></p>
+      </div>
+      <button type="button" id="lk02-drawer-close" class="icon-close-btn" aria-label="Tutup detail aktivitas partner" autofocus></button>
+    </div>
+    <div class="side-drawer__body" id="lk02-drawer-body"></div>
+  </dialog>
+
+  <script src="js/icons.js?v=3"></script>
+  <script src="js/common.js?v=3"></script>
+  <script src="js/lk-sidebar.js?v=3"></script>
+  <script src="js/lk-data.js?v=3"></script>
+  <script src="js/tracker.js?v=3"></script>
+  <script src="js/lk02.js?v=3"></script>
+</body>
+</html>
