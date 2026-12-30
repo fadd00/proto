@@ -2,6 +2,12 @@
 
 Hi-Fi Interactive Prototype (HTML + CSS + JS) & dokumentasi UCP 2–3 proyek SRS *Final Project Prototyping* 2026/2027.
 
+- **Live Prototype (Cloudflare Workers Static Assets):** https://westborn.hutamalabs.dev
+  - Ketua Prodi (`K01–K05`): https://westborn.hutamalabs.dev/k01
+  - Kepala Lembaga Kerjasama (`LK01–LK06`): https://westborn.hutamalabs.dev/lk01
+  - Testing Hub & Evaluasi SEQ/SUS: https://westborn.hutamalabs.dev/testing-hub · https://westborn.hutamalabs.dev/evaluasi
+- **Deploy ulang setelah perubahan di `prototype/`:** `cf deploy prototype`
+
 ## Struktur Direktori
 
 - [`prototype/`](./prototype/) — **Hi-Fi Interactive Prototype Web (Level Surface)** siap deploy HTTPS:
