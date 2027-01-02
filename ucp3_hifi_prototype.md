@@ -5,11 +5,12 @@
 **Deadline Pengumpulan Video & Laporan:** **4 Januari 2027, 23:59 WIB**  
 **Bobot & Sifat Penilaian:** **40% total nilai Project — INDIVIDU**
 
-> **Lengkapi Identitas Sebelum Finalisasi Laporan & Penamaan File:**
-> - **Nama Kelompok:** `[ISI NAMA KELOMPOK]`
-> - **Nama Anggota:** `[ISI NAMA LENGKAP]`
-> - **NIM:** `[ISI NIM]`
+> **Identitas Pengumpulan Laporan & Penamaan File:**
+> - **Nama Kelompok:** `Inilah Duo Trio`
+> - **Nama Anggota:** `Andhika Prima Hutama`
+> - **NIM:** `20230140239`
 > - **Role & Cakupan:** `UX Designer 1` — Ketua Prodi (`K01`, `K02`, `K03`)
+> - **Link Live Web Prototype (HTTPS + Clarity):** https://westborn.hutamalabs.dev
 > - **Link Figma Project:** https://www.figma.com/design/UUYdbC9eMXpA9WE6QEAJFR/inilah-duo-trio
 > - **Link Prototype Figma (Surface K01–K05, Flow Start `73:503`):** `[ISI LINK PROTOTYPE SHARE — VIEWER]`
 > - **Link Google Docs Rekap 36 Screenshot:** https://docs.google.com/document/d/1VPEbUnhu2V4IlHvXEJENBSAiIyBf6kGXiquoy_Vrxdw/edit

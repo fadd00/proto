@@ -10,10 +10,10 @@
 | **Nama Kelompok** | Inilah Duo Trio |
 | **Nama Proyek SRS** | Sistem Informasi Internasionalisasi Westbridge University (WU) |
 | **Nama Anggota** | Andhika Prima Hutama |
-| **NIM** | `[ISI NIM]` |
+| **NIM** | `20230140239` |
 | **Role User Tanggung Jawab** | **UX Designer 1** — Ketua Prodi (`K01`, `K02`, `K03`) |
-| **Format Identitas Resmi** | `Andhika Prima Hutama ([ISI NIM]) – UX Designer 1` |
-| **Format Nama File PDF Wajib** | `UCP 3_[ISI NIM]_Andhika Prima Hutama.pdf` *(Hanya 1 file PDF di folder `UCP 3`)* |
+| **Format Identitas Resmi** | `Andhika Prima Hutama (20230140239) – UX Designer 1` |
+| **Format Nama File PDF Wajib** | `UCP 3_20230140239_Andhika Prima Hutama.pdf` *(Hanya 1 file PDF di folder `UCP 3`)* |
 | **Mata Kuliah** | Prototyping — Program Studi Teknologi Informasi UMY |
 | **Tanggal Penyusunan** | Januari 2027 *(Deadline: 4 Januari 2027, 23:59 WIB)* |
 
@@ -25,10 +25,10 @@
 
 | Jenis Video | Format Nama File Wajib | Lokasi Folder Drive / Platform | Tautan Video |
 | :--- | :--- | :--- | :--- |
-| **Video Simulasi Prototype** | `Video Simulasi_UX Designer 1_[NIM]_Andhika Prima Hutama.mp4` | `Dokumentasi Testing/UX Designer 1_[NIM]_Andhika Prima Hutama/` *(atau YouTube)* | `[ISI LINK VIDEO SIMULASI]` |
-| **Video User Testing 1** | `Video User Testing 1_Pak Ghifari.mp4` *(lokal: `testing/2026-12-31 11-25-21.mp4`, 7m 55s)* | `Dokumentasi Testing/UX Designer 1_[NIM]_Andhika Prima Hutama/` | `[ISI LINK VIDEO TESTER 1]` |
-| **Video User Testing 2** | `Video User Testing 2_[Nama Tester 2].mp4` | `Dokumentasi Testing/UX Designer 1_[NIM]_Andhika Prima Hutama/` | `[ISI LINK VIDEO TESTER 2]` |
-| **Video User Testing 3** | `Video User Testing 3_[Nama Tester 3].mp4` | `Dokumentasi Testing/UX Designer 1_[NIM]_Andhika Prima Hutama/` | `[ISI LINK VIDEO TESTER 3]` |
+| **Video Simulasi Prototype** | `Video Simulasi_UX Designer 1_20230140239_Andhika Prima Hutama.mp4` | `Dokumentasi Testing/UX Designer 1_20230140239_Andhika Prima Hutama/` *(atau YouTube)* | `[ISI LINK VIDEO SIMULASI]` |
+| **Video User Testing 1** | `Video User Testing 1_Pak Ghifari.mp4` *(lokal: `testing/testing pak ghifari.mp4`, 7m 55s)* | `Dokumentasi Testing/UX Designer 1_20230140239_Andhika Prima Hutama/` | https://drive.google.com/file/d/1Bjeq4nXa50WmNTrwUHTB0Qc3CaAHwjVb/view |
+| **Video User Testing 2** | `Video User Testing 2_Pak Dwijoko.mp4` *(di laptop teman)* | `Dokumentasi Testing/UX Designer 1_20230140239_Andhika Prima Hutama/` | `[ISI LINK VIDEO TESTER 2]` |
+| **Video User Testing 3** | `Video User Testing 3_Mas Kiki.mp4` *(di laptop teman)* | `Dokumentasi Testing/UX Designer 1_20230140239_Andhika Prima Hutama/` | `[ISI LINK VIDEO TESTER 3]` |
 
 ---
 
@@ -89,9 +89,9 @@ Disusun pada `design_system_dashboard_dosen.md` dan Figma Page `47:503` (**151 F
 ### 4.1 Metode, Partisipan, & Alat yang Digunakan
 - **Metode Pengujian:** *Moderated Usability Testing* dengan protokol ***Think-Aloud*** (partisipan menyuarakan alur pikir & kendala selama menyelesaikan tugas), diikuti *Post-Task Rating* (**SEQ 1–7**), *Post-Test Questionnaire* (**SUS 1–5**), dan wawancara semi-terstruktur. Prosedur dan urutan skenario dijaga **identik** untuk seluruh partisipan.
 - **Partisipan / Expert (Minimal 3 Orang):** Dosen / Instruktur Program Studi Teknologi Informasi UMY (sebagai *domain-representative user* untuk peran Ketua Prodi):
-  1. **Tester 1:** Pak Ghifari — Dosen Prodi TI UMY *(dilaksanakan 31 Desember 2026)*
-  2. **Tester 2:** `[ISI NAMA TESTER 2]` — `[Dosen / Instruktur TI UMY]` *(dilaksanakan `[TANGGAL]`)*
-  3. **Tester 3:** `[ISI NAMA TESTER 3]` — `[Dosen / Instruktur TI UMY]` *(dilaksanakan `[TANGGAL]`)*
+  1. **Tester 1:** Pak Ghifari — **Dosen Prodi TI UMY** *(dilaksanakan 31 Desember 2026)*
+  2. **Tester 2:** Pak Dwijoko — **Dosen Prodi TI UMY** *(dilaksanakan `[TANGGAL]`)*
+  3. **Tester 3:** Mas Kiki — **Instruktur Prodi TI UMY** *(dilaksanakan `[TANGGAL]`)*
 - **Alat yang Digunakan:**
   1. **Live Interactive Web Prototype** (`https://westborn.hutamalabs.dev`, multi-page HTML/CSS/JS).
   2. **Microsoft Clarity** (`Project ID: 10175k2zul7`) untuk perekaman otomatis *Click Heatmap*, *Dead Clicks*, dan *Session Replay* pada tiap rute terpisah (`/k01`–`/k04`, `/lk01`–`/lk06`).
@@ -124,7 +124,7 @@ Disusun pada `design_system_dashboard_dosen.md` dan Figma Page `47:503` (**151 F
 
 ### 5.1 Data Kuantitatif (Time Success, Error Rate, SEQ, & SUS)
 
-| Metrik | Tester 1 — **Pak Ghifari** *(Dosen TI UMY, 31 Des 2026)* | Tester 2 — `[Nama Tester 2]` | Tester 3 — `[Nama Tester 3]` | Rata-Rata (3 Tester) |
+| Metrik | Tester 1 — **Pak Ghifari** *(Dosen TI UMY, 31 Des 2026)* | Tester 2 — **Pak Dwijoko** *(Dosen TI UMY)* | Tester 3 — **Mas Kiki** *(Instruktur TI UMY)* | Rata-Rata (3 Tester) |
 | :--- | :--- | :--- | :--- | :--- |
 | **Status Penyelesaian Task** | Selesai dieksplorasi (`K01–K05` & `LK01–LK06`) | `[Sukses / Assisted]` | `[Sukses / Assisted]` | `[__%]` |
 | **Durasi / Time Success** | Eksplorasi `K01–K05`: **`80,8 dtk`** (27 klik)<br>Eksplorasi `LK01–LK06`: **`250,5 dtk`** (33 klik)<br>Total sesi rekaman: **`474,6 dtk`** (`7m 55s`) | `[T1:__s · T2:__s · T3:__s]` | `[T1:__s · T2:__s · T3:__s]` | `[__ dtk]` |
@@ -156,10 +156,10 @@ Disusun pada `design_system_dashboard_dosen.md` dan Figma Page `47:503` (**151 F
    - **Observasi Perilaku dari Log Interaksi (`wu_ucp3_testing_2026-12-31.json`):**
      - Pada `K01–K04`, alur *Side Drawer MoU*, *Floating Comparison Tray*, dan *Matriks Perbandingan* dapat dieksekusi lancar (hanya 1 dead click kecil saat mengklik tepat di atas tautan `← Kembali ke Matriks Perbandingan` di `K04.1`).
      - Ketika melihat modul `LK01–LK06` (6 menu datar tanpa pengelompokan), partisipan langsung berkomentar bahwa menu terasa terlalu banyak dan mencoba mengklik **kartu angka KPI (`142 kegiatan`, `18 program studi`)** di `LK01` karena berekspektasi kartu KPI berfungsi sebagai filter cepat, serta mengklik teks nama **`Universiti Malaya`** di dalam Side Drawer `LK01.2`.
-2. **Tester 2 — `[Nama Tester 2]`:**
-   - `[Isi ringkasan feedback verbatim & temuan observasi Tester 2]`
-3. **Tester 3 — `[Nama Tester 3]`:**
-   - `[Isi ringkasan feedback verbatim & temuan observasi Tester 3]`
+2. **Tester 2 — Pak Dwijoko (Dosen TI UMY):**
+   - `[Isi ringkasan feedback verbatim & temuan observasi Pak Dwijoko]`
+3. **Tester 3 — Mas Kiki (Instruktur TI UMY):**
+   - `[Isi ringkasan feedback verbatim & temuan observasi Mas Kiki]`
 
 ### 5.4 Kesimpulan Validasi Asumsi *(Sementara Tester 1 — Finalisasi Setelah 3 Tester)*
 
@@ -188,15 +188,15 @@ Sesuai aturan UCP 3 (*"Jika perlu perbaikan, anggota wajib melakukan perbaikan"*
 ## 6. Lampiran
 
 ### 6.1 Foto Dokumentasi User Testing *(Wajib — Angle Jelas UX Designer Bersama Tester)*
-*(Unggah juga file PNG aslinya ke folder Google Drive `Inilah Duo Trio/Dokumentasi Testing/UX Designer 1_[NIM]_Andhika Prima Hutama/`)*
-1. **Foto Tester 1:** `User Testing 1_Pak Ghifari.png` — `[SEMATKAN FOTO TESTER 1]`
-2. **Foto Tester 2:** `User Testing 2_[Nama Tester 2].png` — `[SEMATKAN FOTO TESTER 2]`
-3. **Foto Tester 3:** `User Testing 3_[Nama Tester 3].png` — `[SEMATKAN FOTO TESTER 3]`
+*(Unggah juga file PNG aslinya ke folder Google Drive `Inilah Duo Trio/Dokumentasi Testing/UX Designer 1_20230140239_Andhika Prima Hutama/`)*
+1. **Foto Tester 1:** `User Testing 1_Pak Ghifari.png` — `[BELUM ADA — MINTA / AMBIL FOTO BARENG PAK GHIFARI]`
+2. **Foto Tester 2:** `User Testing 2_Pak Dwijoko.png` — **Sudah diupload ke Drive** (https://drive.google.com/file/d/1TfH-Civfkr51RQkjN-AX2Pk3UZM-d851/view · lokal: `ucp3/dokumentasi_testing/User Testing 2_Pak Dwijoko.png`)
+3. **Foto Tester 3:** `User Testing 3_Mas Kiki.png` — `[BELUM ADA — MINTA / AMBIL FOTO BARENG MAS KIKI]`
 
-### 6.2 Bukti Chat Penjadwalan ke Dosen / Instruktur *(Wajib)*
-1. `[SEMATKAN SCREENSHOT CHAT KE TESTER 1 — PAK GHIFARI]`
-2. `[SEMATKAN SCREENSHOT CHAT KE TESTER 2]`
-3. `[SEMATKAN SCREENSHOT CHAT KE TESTER 3]`
+### 6.2 Bukti Chat Penjadwalan ke Dosen / Instruktur *(Wajib — 3/3 Lengkap)*
+1. **Bukti Chat Pak Ghifari (Dosen):** **Siap** (`ucp3/lampiran/chat_1_pak_ghifari.jpeg`)
+2. **Bukti Chat Pak Dwijoko (Dosen):** **Siap** (`ucp3/lampiran/chat_2_pak_dwijoko.jpeg`)
+3. **Bukti Chat Mas Kiki (Instruktur):** **Siap (sudah di-crop bersih)** (`ucp3/lampiran/chat_3_mas_kiki_clean.png`)
 
 ### 6.3 Tautan Project & Prototype
 - **Live Interactive Web Prototype (HTTPS + Clarity):** https://westborn.hutamalabs.dev
@@ -206,3 +206,4 @@ Sesuai aturan UCP 3 (*"Jika perlu perbaikan, anggota wajib melakukan perbaikan"*
 - **Rekap 36 Layar Level Surface (Google Docs):** https://docs.google.com/document/d/1VPEbUnhu2V4IlHvXEJENBSAiIyBf6kGXiquoy_Vrxdw/edit
 - **GitHub Repository:** https://github.com/fadd00/proto
 - **Google Drive Kelompok (`Inilah Duo Trio`):** https://drive.google.com/drive/folders/1pRTkiNKtSUtMc4blktHxQ6YLjlaHi-3b
+- **Folder Dokumentasi Testing (`UX Designer 1_20230140239_Andhika Prima Hutama`):** https://drive.google.com/drive/folders/1pWjIxZjCWbPqc6eD95pw9Hhxg2Fgw8wr

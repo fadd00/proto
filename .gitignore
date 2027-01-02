@@ -7,3 +7,5 @@ node_modules/
 .env.*
 .cloudflare/
 testing/
+ucp3/lampiran/
+ucp3/dokumentasi_testing/
