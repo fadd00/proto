@@ -4,31 +4,50 @@
    ========================================================================== */
 
 window.WU_SIDEBAR = (function () {
-  const NAV_ITEMS = [
-    { key: 'k01', label: 'Daftar MoU', href: 'k01.html' },
-    { key: 'k02', label: 'Kegiatan Kerja Sama', href: 'k02.html' },
-    { key: 'k03', label: 'Eksplorasi Partner', href: 'k03.html' },
-    { key: 'k05', label: 'Laporan Prodi Saya', href: 'k05.html' },
+  const NAV_GROUPS = [
+    {
+      label: 'Referensi & Partner',
+      items: [
+        { key: 'k01', label: 'Daftar MoU', href: 'k01.html' },
+        { key: 'k02', label: 'Kegiatan Kerja Sama', href: 'k02.html' },
+        { key: 'k03', label: 'Eksplorasi Partner', href: 'k03.html' },
+      ],
+    },
+    {
+      label: 'Pelaporan',
+      items: [
+        { key: 'k05', label: 'Laporan Prodi Saya', href: 'k05.html' },
+      ],
+    },
   ];
 
   function render(activeKey) {
     const mount = document.getElementById('wu-sidebar-mount');
     if (!mount) return;
 
-    const linksHtml = NAV_ITEMS.map((item) => {
-      const isActive = item.key === activeKey;
-      return `
-        <a
-          href="${item.href}"
-          class="sidebar__link${isActive ? ' sidebar__link--active' : ''}"
-          ${isActive ? 'aria-current="page"' : ''}
-          data-track="sidebar-${item.key}"
-        >
-          ${WU_ICONS.svg('file-text', 20)}
-          <span>${WU_UI.escapeHtml(item.label)}</span>
-        </a>
-      `;
-    }).join('');
+    const linksHtml = NAV_GROUPS.map(
+      (group) => `
+        <div class="sidebar__group">
+          <span class="sidebar__group-label">${WU_UI.escapeHtml(group.label)}</span>
+          ${group.items
+            .map((item) => {
+              const isActive = item.key === activeKey;
+              return `
+                <a
+                  href="${item.href}"
+                  class="sidebar__link${isActive ? ' sidebar__link--active' : ''}"
+                  ${isActive ? 'aria-current="page"' : ''}
+                  data-track="sidebar-${item.key}"
+                >
+                  ${WU_ICONS.svg('file-text', 20)}
+                  <span>${WU_UI.escapeHtml(item.label)}</span>
+                </a>
+              `;
+            })
+            .join('')}
+        </div>
+      `
+    ).join('');
 
     mount.innerHTML = `
       <header class="mobile-topbar">

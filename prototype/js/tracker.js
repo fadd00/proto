@@ -93,6 +93,8 @@ window.WU_TRACKER = (function () {
 
   function isInteractiveTarget(el) {
     if (!el || el === document.body || el === document.documentElement) return false;
+    // Clicking the <dialog> backdrop itself performs valid light-dismiss closing
+    if (el.tagName === 'DIALOG') return true;
     return Boolean(
       el.closest(
         'a, button, input, select, textarea, label, [role="button"], [tabindex], [data-track], .wu-popover, .mod-hud'

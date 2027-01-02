@@ -1,0 +1,3 @@
+SessionID,TesterName,Role,Date,T1_Status,T1_TimeSec,T1_Clicks,T1_DeadClicks,T1_ManualErrors,T1_SEQ,T2_Status,T2_TimeSec,T2_Clicks,T2_DeadClicks,T2_ManualErrors,T2_SEQ,T3_Status,T3_TimeSec,T3_Clicks,T3_DeadClicks,T3_ManualErrors,T3_SEQ,SUS_Score,TotalClicks,Notes
+"ses_1798641036782","Tester Dry-Run","Dosen TI UMY","2026-12-30T14:30:36.782Z","pending","","0","0","0","","pending","","0","0","0","","pending","","0","0","0","","","36",""
+"ses_1798691319794","pak ghifari","Dosen TI UMY","2026-12-31T04:28:39.794Z","pending","","0","0","0","5","pending","","0","0","0","4","pending","","0","0","0","6","50","33","terlalu banyak menu"

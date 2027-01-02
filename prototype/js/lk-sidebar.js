@@ -4,33 +4,52 @@
    ========================================================================== */
 
 window.WU_LK_SIDEBAR = (function () {
-  const NAV_ITEMS = [
-    { key: 'lk01', label: 'Keaktifan Prodi', href: 'lk01.html' },
-    { key: 'lk02', label: 'Aktivitas Partner', href: 'lk02.html' },
-    { key: 'lk03', label: 'Pemanfaatan MoU', href: 'lk03.html' },
-    { key: 'lk04', label: 'Jenis Kegiatan', href: 'lk04.html' },
-    { key: 'lk05', label: 'Sebaran Negara', href: 'lk05.html' },
-    { key: 'lk06', label: 'Partner Tanpa MoU', href: 'lk06.html' },
+  const NAV_GROUPS = [
+    {
+      label: 'Pemantauan',
+      items: [
+        { key: 'lk01', label: 'Keaktifan Prodi', href: 'lk01.html' },
+        { key: 'lk02', label: 'Aktivitas Partner', href: 'lk02.html' },
+        { key: 'lk04', label: 'Jenis Kegiatan', href: 'lk04.html' },
+      ],
+    },
+    {
+      label: 'Evaluasi & Tindak Lanjut',
+      items: [
+        { key: 'lk03', label: 'Pemanfaatan MoU', href: 'lk03.html' },
+        { key: 'lk05', label: 'Sebaran Negara', href: 'lk05.html' },
+        { key: 'lk06', label: 'Partner Tanpa MoU', href: 'lk06.html' },
+      ],
+    },
   ];
 
   function render(activeKey) {
     const mount = document.getElementById('wu-sidebar-mount');
     if (!mount) return;
 
-    const linksHtml = NAV_ITEMS.map((item) => {
-      const isActive = item.key === activeKey;
-      return `
-        <a
-          href="${item.href}"
-          class="sidebar__link${isActive ? ' sidebar__link--active' : ''}"
-          ${isActive ? 'aria-current="page"' : ''}
-          data-track="lk-sidebar-${item.key}"
-        >
-          ${WU_ICONS.svg('file-text', 20)}
-          <span>${WU_UI.escapeHtml(item.label)}</span>
-        </a>
-      `;
-    }).join('');
+    const linksHtml = NAV_GROUPS.map(
+      (group) => `
+        <div class="sidebar__group">
+          <span class="sidebar__group-label">${WU_UI.escapeHtml(group.label)}</span>
+          ${group.items
+            .map((item) => {
+              const isActive = item.key === activeKey;
+              return `
+                <a
+                  href="${item.href}"
+                  class="sidebar__link${isActive ? ' sidebar__link--active' : ''}"
+                  ${isActive ? 'aria-current="page"' : ''}
+                  data-track="lk-sidebar-${item.key}"
+                >
+                  ${WU_ICONS.svg('file-text', 20)}
+                  <span>${WU_UI.escapeHtml(item.label)}</span>
+                </a>
+              `;
+            })
+            .join('')}
+        </div>
+      `
+    ).join('');
 
     mount.innerHTML = `
       <header class="mobile-topbar">

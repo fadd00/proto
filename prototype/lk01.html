@@ -33,32 +33,32 @@
           </div>
         </header>
 
-        <!-- 3 KPI Stat Cards -->
+        <!-- 3 KPI Stat Cards (Interactive Quick-Filter) -->
         <section class="kpi-grid" aria-label="Ringkasan KPI Keaktifan Program Studi">
-          <article class="kpi-card">
-            <p class="kpi-card__label">TOTAL KEGIATAN PUBLISHED</p>
-            <div class="kpi-card__metric">
+          <button type="button" class="kpi-card kpi-card--interactive kpi-card--active" data-kpi-status="" aria-pressed="true" data-track="lk01-kpi-all">
+            <span class="kpi-card__label">TOTAL KEGIATAN PUBLISHED</span>
+            <span class="kpi-card__metric">
               <span class="kpi-card__value tabular-nums" id="kpi-total-keg">142</span>
               <span class="kpi-card__unit">kegiatan</span>
-            </div>
-            <p class="kpi-card__sub">Semua jenis implementasi kerja sama</p>
-          </article>
-          <article class="kpi-card">
-            <p class="kpi-card__label">PRODI AKTIF</p>
-            <div class="kpi-card__metric">
+            </span>
+            <span class="kpi-card__sub">Klik untuk tampilkan semua prodi</span>
+          </button>
+          <button type="button" class="kpi-card kpi-card--interactive" data-kpi-status="Aktif" aria-pressed="false" data-track="lk01-kpi-aktif">
+            <span class="kpi-card__label">PRODI AKTIF</span>
+            <span class="kpi-card__metric">
               <span class="kpi-card__value tabular-nums" id="kpi-prodi-aktif">18</span>
               <span class="kpi-card__unit">program studi</span>
-            </div>
-            <p class="kpi-card__sub">≥ 1 kegiatan berstatus Published</p>
-          </article>
-          <article class="kpi-card">
-            <p class="kpi-card__label">PRODI BELUM AKTIF</p>
-            <div class="kpi-card__metric">
+            </span>
+            <span class="kpi-card__sub">≥ 1 kegiatan Published · Klik untuk saring</span>
+          </button>
+          <button type="button" class="kpi-card kpi-card--interactive" data-kpi-status="Belum Aktif" aria-pressed="false" data-track="lk01-kpi-belum">
+            <span class="kpi-card__label">PRODI BELUM AKTIF</span>
+            <span class="kpi-card__metric">
               <span class="kpi-card__value tabular-nums" id="kpi-prodi-belum">2</span>
               <span class="kpi-card__unit">program studi</span>
-            </div>
-            <p class="kpi-card__sub">0 kegiatan berstatus Published</p>
-          </article>
+            </span>
+            <span class="kpi-card__sub">0 kegiatan Published · Klik untuk saring</span>
+          </button>
         </section>
 
         <!-- Filter Bar -->

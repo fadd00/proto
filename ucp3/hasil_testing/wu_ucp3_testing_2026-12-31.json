@@ -1,0 +1,1087 @@
+{
+  "activeSessionId": "ses_1798691319794",
+  "sessions": [
+    {
+      "id": "ses_1798641036782",
+      "testerName": "Tester Dry-Run",
+      "testerRole": "Dosen TI UMY",
+      "startedAt": "2026-12-30T14:30:36.782Z",
+      "activeTask": null,
+      "taskStartMs": null,
+      "tasks": {
+        "T1": {
+          "label": "Task 1 (K01 — Daftar MoU & Drawer)",
+          "durationSec": null,
+          "clicks": 0,
+          "deadClicks": 0,
+          "manualErrors": 0,
+          "seq": null,
+          "status": "pending"
+        },
+        "T2": {
+          "label": "Task 2 (K02 — Referensi & Detail Kegiatan)",
+          "durationSec": null,
+          "clicks": 0,
+          "deadClicks": 0,
+          "manualErrors": 0,
+          "seq": null,
+          "status": "pending"
+        },
+        "T3": {
+          "label": "Task 3 (K03 — Komparasi Partner & K04)",
+          "durationSec": null,
+          "clicks": 0,
+          "deadClicks": 0,
+          "manualErrors": 0,
+          "seq": null,
+          "status": "pending"
+        }
+      },
+      "susAnswers": null,
+      "susScore": null,
+      "notes": "",
+      "pageViews": [
+        {
+          "screen": "K02.1",
+          "url": "/k02",
+          "ts": 1798641036783
+        },
+        {
+          "screen": "K02.2",
+          "url": "/k02-detail?id=keg-02",
+          "ts": 1798641040250
+        },
+        {
+          "screen": "K05.1",
+          "url": "/k05",
+          "ts": 1798641046465
+        },
+        {
+          "screen": "K05.2",
+          "url": "/k05-detail?id=lap-01",
+          "ts": 1798641049476
+        },
+        {
+          "screen": "K01.1",
+          "url": "/k01",
+          "ts": 1798641051451
+        },
+        {
+          "screen": "K01.1",
+          "url": "/k01",
+          "ts": 1798641870226
+        },
+        {
+          "screen": "K01.1",
+          "url": "/k01",
+          "ts": 1798642020422
+        },
+        {
+          "screen": "K01.1",
+          "url": "/k01",
+          "ts": 1798690916345
+        },
+        {
+          "screen": "K04.1",
+          "url": "/k04?partner=ntu&from=k01",
+          "ts": 1798691227714
+        },
+        {
+          "screen": "K02.2",
+          "url": "/k02-detail?id=keg-01&from=k04",
+          "ts": 1798691241671
+        },
+        {
+          "screen": "K04.1",
+          "url": "/k04?partner=ntu&from=k02-detail&keg=keg-01",
+          "ts": 1798691245482
+        },
+        {
+          "screen": "K02.2",
+          "url": "/k02-detail?id=keg-01&from=k04",
+          "ts": 1798691249120
+        },
+        {
+          "screen": "K03.1",
+          "url": "/k03",
+          "ts": 1798691256832
+        },
+        {
+          "screen": "K03.2",
+          "url": "/k03-matrix?ids=ntu%2Ctum",
+          "ts": 1798691278629
+        },
+        {
+          "screen": "K04.1",
+          "url": "/k04?partner=ntu&from=k03-matrix&ids=ntu%2Ctum",
+          "ts": 1798691284223
+        },
+        {
+          "screen": "K03.2",
+          "url": "/k03-matrix?ids=ntu%2Ctum",
+          "ts": 1798691291641
+        },
+        {
+          "screen": "K05.1",
+          "url": "/k05",
+          "ts": 1798691300112
+        },
+        {
+          "screen": "LK01.1",
+          "url": "/lk01",
+          "ts": 1798691310918
+        }
+      ],
+      "clicks": [
+        {
+          "screen": "K02.1",
+          "xPct": 92.3,
+          "yPct": 55.3,
+          "xPx": 1261,
+          "yPx": 405,
+          "dead": false,
+          "tag": "A",
+          "label": "k02-lihat-detail-keg-02",
+          "task": null,
+          "ts": 1798641037941
+        },
+        {
+          "screen": "K02.1",
+          "xPct": 91.5,
+          "yPct": 53.2,
+          "xPx": 1250,
+          "yPx": 390,
+          "dead": false,
+          "tag": "A",
+          "label": "k02-lihat-detail-keg-02",
+          "task": null,
+          "ts": 1798641039065
+        },
+        {
+          "screen": "K02.2",
+          "xPct": 65.5,
+          "yPct": 33.1,
+          "xPx": 895,
+          "yPx": 262,
+          "dead": true,
+          "tag": "SPAN",
+          "label": "Periode",
+          "task": null,
+          "ts": 1798641041488
+        },
+        {
+          "screen": "K02.2",
+          "xPct": 78.6,
+          "yPct": 44.1,
+          "xPx": 1074,
+          "yPx": 349,
+          "dead": false,
+          "tag": "SPAN",
+          "label": "Lihat Detail MoU",
+          "task": null,
+          "ts": 1798641043932
+        },
+        {
+          "screen": "K02.2",
+          "xPct": 35.3,
+          "yPct": 50.9,
+          "xPx": 482,
+          "yPx": 403,
+          "dead": true,
+          "tag": "DIALOG",
+          "label": "Detail Dokumen MoU\n          \n      Aktif\n      ",
+          "task": null,
+          "ts": 1798641044905
+        },
+        {
+          "screen": "K02.2",
+          "xPct": 12,
+          "yPct": 42.7,
+          "xPx": 164,
+          "yPx": 338,
+          "dead": false,
+          "tag": "A",
+          "label": "sidebar-k05",
+          "task": null,
+          "ts": 1798641045805
+        },
+        {
+          "screen": "K05.1",
+          "xPct": 87.7,
+          "yPct": 49.4,
+          "xPx": 1198,
+          "yPx": 336,
+          "dead": false,
+          "tag": "A",
+          "label": "Detail",
+          "task": null,
+          "ts": 1798641048739
+        },
+        {
+          "screen": "K05.2",
+          "xPct": 11.9,
+          "yPct": 18.5,
+          "xPx": 162,
+          "yPx": 195,
+          "dead": false,
+          "tag": "A",
+          "label": "sidebar-k01",
+          "task": null,
+          "ts": 1798641051119
+        },
+        {
+          "screen": "K01.1",
+          "xPct": 57.3,
+          "yPct": 6.6,
+          "xPx": 783,
+          "yPx": 48,
+          "dead": true,
+          "tag": "H1",
+          "label": "Daftar MoU Universitas",
+          "task": null,
+          "ts": 1798641872521
+        },
+        {
+          "screen": "K01.1",
+          "xPct": 94.1,
+          "yPct": 41.7,
+          "xPx": 1285,
+          "yPx": 301,
+          "dead": false,
+          "tag": "BUTTON",
+          "label": "k01-lihat-detail-WU/NTU/2023/01",
+          "task": null,
+          "ts": 1798691218885
+        },
+        {
+          "screen": "K01.1",
+          "xPct": 91.9,
+          "yPct": 27.4,
+          "xPx": 1255,
+          "yPx": 198,
+          "dead": false,
+          "tag": "SPAN",
+          "label": "Lihat Profil Partner",
+          "task": null,
+          "ts": 1798691226813
+        },
+        {
+          "screen": "K04.1",
+          "xPct": 91.8,
+          "yPct": 48.1,
+          "xPx": 1254,
+          "yPx": 518,
+          "dead": false,
+          "tag": "BUTTON",
+          "label": "k04-mou-detail-WU/NTU/2023/01",
+          "task": null,
+          "ts": 1798691235863
+        },
+        {
+          "screen": "K04.1",
+          "xPct": 51.6,
+          "yPct": 53.8,
+          "xPx": 705,
+          "yPx": 579,
+          "dead": true,
+          "tag": "DIALOG",
+          "label": "Detail Dokumen MoU\n          \n      Aktif\n      ",
+          "task": null,
+          "ts": 1798691238347
+        },
+        {
+          "screen": "K04.1",
+          "xPct": 93.2,
+          "yPct": 76.9,
+          "xPx": 1273,
+          "yPx": 827,
+          "dead": false,
+          "tag": "A",
+          "label": "k04-kegiatan-keg-01",
+          "task": null,
+          "ts": 1798691241097
+        },
+        {
+          "screen": "K02.2",
+          "xPct": 84.8,
+          "yPct": 84.9,
+          "xPx": 1159,
+          "yPx": 724,
+          "dead": false,
+          "tag": "SPAN",
+          "label": "Lihat Profil & Rekam Jejak Partner",
+          "task": null,
+          "ts": 1798691245026
+        },
+        {
+          "screen": "K04.1",
+          "xPct": 92.2,
+          "yPct": 78,
+          "xPx": 1260,
+          "yPx": 839,
+          "dead": false,
+          "tag": "A",
+          "label": "k04-kegiatan-keg-01",
+          "task": null,
+          "ts": 1798691248676
+        },
+        {
+          "screen": "K02.2",
+          "xPct": 75.6,
+          "yPct": 40.3,
+          "xPx": 1033,
+          "yPx": 344,
+          "dead": false,
+          "tag": "SPAN",
+          "label": "Lihat Detail MoU",
+          "task": null,
+          "ts": 1798691251103
+        },
+        {
+          "screen": "K02.2",
+          "xPct": 27.1,
+          "yPct": 38.8,
+          "xPx": 370,
+          "yPx": 331,
+          "dead": true,
+          "tag": "DIALOG",
+          "label": "Detail Dokumen MoU\n          \n      Aktif\n      ",
+          "task": null,
+          "ts": 1798691254050
+        },
+        {
+          "screen": "K02.2",
+          "xPct": 6.9,
+          "yPct": 55.7,
+          "xPx": 94,
+          "yPx": 475,
+          "dead": false,
+          "tag": "SPAN",
+          "label": "Eksplorasi Partner",
+          "task": null,
+          "ts": 1798691256357
+        },
+        {
+          "screen": "K03.1",
+          "xPct": 29,
+          "yPct": 13.6,
+          "xPx": 396,
+          "yPx": 153,
+          "dead": false,
+          "tag": "SELECT",
+          "label": "k03-filter-bidang",
+          "task": null,
+          "ts": 1798691260399
+        },
+        {
+          "screen": "K03.1",
+          "xPct": 30.7,
+          "yPct": 28.1,
+          "xPx": 420,
+          "yPx": 263,
+          "dead": false,
+          "tag": "OPTION",
+          "label": "Teknologi Informasi",
+          "task": null,
+          "ts": 1798691262402
+        },
+        {
+          "screen": "K03.1",
+          "xPct": 30.1,
+          "yPct": 18.4,
+          "xPx": 411,
+          "yPx": 172,
+          "dead": false,
+          "tag": "SELECT",
+          "label": "k03-filter-bidang",
+          "task": null,
+          "ts": 1798691263993
+        },
+        {
+          "screen": "K03.1",
+          "xPct": 27,
+          "yPct": 65.6,
+          "xPx": 369,
+          "yPx": 446,
+          "dead": false,
+          "tag": "OPTION",
+          "label": "Sosial dan Humaniora",
+          "task": null,
+          "ts": 1798691265162
+        },
+        {
+          "screen": "K03.1",
+          "xPct": 45.1,
+          "yPct": 25,
+          "xPx": 616,
+          "yPx": 170,
+          "dead": false,
+          "tag": "SELECT",
+          "label": "k03-filter-jenis",
+          "task": null,
+          "ts": 1798691267023
+        },
+        {
+          "screen": "K03.1",
+          "xPct": 43.3,
+          "yPct": 39,
+          "xPx": 591,
+          "yPx": 275,
+          "dead": false,
+          "tag": "OPTION",
+          "label": "Lecturer Exchange",
+          "task": null,
+          "ts": 1798691268333
+        },
+        {
+          "screen": "K03.1",
+          "xPct": 30.2,
+          "yPct": 23.5,
+          "xPx": 413,
+          "yPx": 166,
+          "dead": false,
+          "tag": "SELECT",
+          "label": "k03-filter-bidang",
+          "task": null,
+          "ts": 1798691269443
+        },
+        {
+          "screen": "K03.1",
+          "xPct": 28,
+          "yPct": 30.6,
+          "xPx": 383,
+          "yPx": 228,
+          "dead": false,
+          "tag": "OPTION",
+          "label": "Semua Bidang",
+          "task": null,
+          "ts": 1798691270214
+        },
+        {
+          "screen": "K03.1",
+          "xPct": 22.4,
+          "yPct": 39.1,
+          "xPx": 306,
+          "yPx": 292,
+          "dead": false,
+          "tag": "INPUT",
+          "label": "INPUT",
+          "task": null,
+          "ts": 1798691274907
+        },
+        {
+          "screen": "K03.1",
+          "xPct": 61.9,
+          "yPct": 38.5,
+          "xPx": 845,
+          "yPx": 287,
+          "dead": false,
+          "tag": "INPUT",
+          "label": "INPUT",
+          "task": null,
+          "ts": 1798691276435
+        },
+        {
+          "screen": "K03.1",
+          "xPct": 89.7,
+          "yPct": 85.7,
+          "xPx": 1225,
+          "yPx": 639,
+          "dead": false,
+          "tag": "BUTTON",
+          "label": "k03-tray-compare",
+          "task": null,
+          "ts": 1798691278075
+        },
+        {
+          "screen": "K03.2",
+          "xPct": 54.8,
+          "yPct": 92.5,
+          "xPx": 748,
+          "yPx": 713,
+          "dead": false,
+          "tag": "SPAN",
+          "label": "Lihat Rekam Jejak",
+          "task": null,
+          "ts": 1798691283821
+        },
+        {
+          "screen": "K04.1",
+          "xPct": 30.7,
+          "yPct": 2.4,
+          "xPx": 419,
+          "yPx": 26,
+          "dead": true,
+          "tag": "MAIN",
+          "label": "Kembali ke Matriks Perbandingan\n        \n       ",
+          "task": null,
+          "ts": 1798691290500
+        },
+        {
+          "screen": "K04.1",
+          "xPct": 30.3,
+          "yPct": 3.6,
+          "xPx": 414,
+          "yPx": 39,
+          "dead": false,
+          "tag": "SPAN",
+          "label": "Kembali ke Matriks Perbandingan",
+          "task": null,
+          "ts": 1798691291240
+        },
+        {
+          "screen": "K03.2",
+          "xPct": 90.2,
+          "yPct": 8.3,
+          "xPx": 1232,
+          "yPx": 64,
+          "dead": false,
+          "tag": "BUTTON",
+          "label": "k03-matrix-add-partner",
+          "task": null,
+          "ts": 1798691295169
+        },
+        {
+          "screen": "K03.2",
+          "xPct": 78,
+          "yPct": 16.5,
+          "xPx": 1065,
+          "yPx": 127,
+          "dead": true,
+          "tag": "DIALOG",
+          "label": "Tambah Partner ke Matriks\n      \n    \n    \n     ",
+          "task": null,
+          "ts": 1798691298029
+        },
+        {
+          "screen": "K03.2",
+          "xPct": 8.4,
+          "yPct": 45.3,
+          "xPx": 115,
+          "yPx": 349,
+          "dead": false,
+          "tag": "A",
+          "label": "sidebar-k05",
+          "task": null,
+          "ts": 1798691299683
+        }
+      ]
+    },
+    {
+      "id": "ses_1798691319794",
+      "testerName": "pak ghifari",
+      "testerRole": "Dosen TI UMY",
+      "startedAt": "2026-12-31T04:28:39.794Z",
+      "activeTask": null,
+      "taskStartMs": null,
+      "tasks": {
+        "T1": {
+          "label": "Task 1 (K01 — Daftar MoU & Drawer)",
+          "durationSec": null,
+          "clicks": 0,
+          "deadClicks": 0,
+          "manualErrors": 0,
+          "seq": 5,
+          "status": "pending"
+        },
+        "T2": {
+          "label": "Task 2 (K02 — Referensi & Detail Kegiatan)",
+          "durationSec": null,
+          "clicks": 0,
+          "deadClicks": 0,
+          "manualErrors": 0,
+          "seq": 4,
+          "status": "pending"
+        },
+        "T3": {
+          "label": "Task 3 (K03 — Komparasi Partner & K04)",
+          "durationSec": null,
+          "clicks": 0,
+          "deadClicks": 0,
+          "manualErrors": 0,
+          "seq": 6,
+          "status": "pending"
+        }
+      },
+      "susAnswers": [
+        4,
+        3,
+        3,
+        2,
+        3,
+        2,
+        3,
+        4,
+        3,
+        5
+      ],
+      "susScore": 50,
+      "notes": "terlalu banyak menu",
+      "pageViews": [
+        {
+          "screen": "LK02.1",
+          "url": "/lk02",
+          "ts": 1798691366363
+        },
+        {
+          "screen": "LK03.1",
+          "url": "/lk03",
+          "ts": 1798691376902
+        },
+        {
+          "screen": "LK04.1",
+          "url": "/lk04",
+          "ts": 1798691383404
+        },
+        {
+          "screen": "LK05.1",
+          "url": "/lk05",
+          "ts": 1798691395852
+        },
+        {
+          "screen": "LK06.1",
+          "url": "/lk06",
+          "ts": 1798691403503
+        },
+        {
+          "screen": "LK05.1",
+          "url": "/lk05",
+          "ts": 1798691410453
+        },
+        {
+          "screen": "LK01.1",
+          "url": "/lk01",
+          "ts": 1798691477920
+        },
+        {
+          "screen": "LK02.1",
+          "url": "/lk02",
+          "ts": 1798691484627
+        },
+        {
+          "screen": "LK01.1",
+          "url": "/lk01",
+          "ts": 1798691499204
+        },
+        {
+          "screen": "LK04.1",
+          "url": "/lk04?kegiatan=lk-keg-35",
+          "ts": 1798691505202
+        },
+        {
+          "screen": "K01.1",
+          "url": "/k01",
+          "ts": 1798691538310
+        },
+        {
+          "screen": "K04.1",
+          "url": "/k04?partner=ntu&from=k01",
+          "ts": 1798691575524
+        },
+        {
+          "screen": "K01.1",
+          "url": "/k01",
+          "ts": 1798691663587
+        }
+      ],
+      "clicks": [
+        {
+          "screen": "LK01.1",
+          "xPct": 94.3,
+          "yPct": 38.2,
+          "xPx": 1288,
+          "yPx": 357,
+          "dead": true,
+          "tag": "DIV",
+          "label": "Pemantauan Keaktifan Program Studi\n            R",
+          "task": null,
+          "ts": 1798691324409
+        },
+        {
+          "screen": "LK01.1",
+          "xPct": 94.5,
+          "yPct": 48.7,
+          "xPx": 1291,
+          "yPx": 455,
+          "dead": false,
+          "tag": "BUTTON",
+          "label": "Lihat Rincian",
+          "task": null,
+          "ts": 1798691351099
+        },
+        {
+          "screen": "LK01.1",
+          "xPct": 72.9,
+          "yPct": 98.4,
+          "xPx": 996,
+          "yPx": 919,
+          "dead": true,
+          "tag": "DIV",
+          "label": "Periode Akademik\n              2026/2027\n       ",
+          "task": null,
+          "ts": 1798691353936
+        },
+        {
+          "screen": "LK01.1",
+          "xPct": 74.2,
+          "yPct": 95.6,
+          "xPx": 1014,
+          "yPx": 893,
+          "dead": false,
+          "tag": "BUTTON",
+          "label": "2",
+          "task": null,
+          "ts": 1798691354599
+        },
+        {
+          "screen": "LK01.1",
+          "xPct": 52.7,
+          "yPct": 72.8,
+          "xPx": 720,
+          "yPx": 680,
+          "dead": true,
+          "tag": "DIALOG",
+          "label": "S1 Teknik Informatika\n          Aktif\n        \n ",
+          "task": null,
+          "ts": 1798691356517
+        },
+        {
+          "screen": "LK01.1",
+          "xPct": 32.3,
+          "yPct": 19.8,
+          "xPx": 441,
+          "yPx": 185,
+          "dead": true,
+          "tag": "DIV",
+          "label": "142\n              kegiatan",
+          "task": null,
+          "ts": 1798691361003
+        },
+        {
+          "screen": "LK01.1",
+          "xPct": 58.9,
+          "yPct": 18,
+          "xPx": 804,
+          "yPx": 168,
+          "dead": true,
+          "tag": "DIV",
+          "label": "18\n              program studi",
+          "task": null,
+          "ts": 1798691361896
+        },
+        {
+          "screen": "LK01.1",
+          "xPct": 57.5,
+          "yPct": 32,
+          "xPx": 785,
+          "yPx": 299,
+          "dead": false,
+          "tag": "SELECT",
+          "label": "Semua Fakultas\n              Fakultas Ekonomi & ",
+          "task": null,
+          "ts": 1798691363323
+        },
+        {
+          "screen": "LK01.1",
+          "xPct": 9.8,
+          "yPct": 27.1,
+          "xPx": 134,
+          "yPx": 253,
+          "dead": false,
+          "tag": "SPAN",
+          "label": "Aktivitas Partner",
+          "task": null,
+          "ts": 1798691365602
+        },
+        {
+          "screen": "LK02.1",
+          "xPct": 92,
+          "yPct": 54.8,
+          "xPx": 1257,
+          "yPx": 442,
+          "dead": false,
+          "tag": "BUTTON",
+          "label": "Lihat Detail",
+          "task": null,
+          "ts": 1798691371789
+        },
+        {
+          "screen": "LK02.1",
+          "xPct": 52.3,
+          "yPct": 59.6,
+          "xPx": 715,
+          "yPx": 480,
+          "dead": true,
+          "tag": "DIALOG",
+          "label": "Nanyang Technological University\n          Aktif",
+          "task": null,
+          "ts": 1798691373270
+        },
+        {
+          "screen": "LK02.1",
+          "xPct": 7.8,
+          "yPct": 52.1,
+          "xPx": 106,
+          "yPx": 420,
+          "dead": false,
+          "tag": "SPAN",
+          "label": "Pemanfaatan MoU",
+          "task": null,
+          "ts": 1798691376169
+        },
+        {
+          "screen": "LK03.1",
+          "xPct": 8.7,
+          "yPct": 47.3,
+          "xPx": 119,
+          "yPx": 339,
+          "dead": false,
+          "tag": "SPAN",
+          "label": "Jenis Kegiatan",
+          "task": null,
+          "ts": 1798691382831
+        },
+        {
+          "screen": "LK04.1",
+          "xPct": 50.5,
+          "yPct": 18.3,
+          "xPx": 690,
+          "yPx": 189,
+          "dead": false,
+          "tag": "SPAN",
+          "label": "SPAN",
+          "task": null,
+          "ts": 1798691386742
+        },
+        {
+          "screen": "LK04.1",
+          "xPct": 51.9,
+          "yPct": 23.5,
+          "xPx": 709,
+          "yPx": 243,
+          "dead": false,
+          "tag": "BUTTON",
+          "label": "International Seminar/Conference\n            \n  ",
+          "task": null,
+          "ts": 1798691388363
+        },
+        {
+          "screen": "LK04.1",
+          "xPct": 46.7,
+          "yPct": 39.2,
+          "xPx": 638,
+          "yPx": 413,
+          "dead": true,
+          "tag": "DIV",
+          "label": "Joint Research\n            \n              \n     ",
+          "task": null,
+          "ts": 1798691391607
+        },
+        {
+          "screen": "LK04.1",
+          "xPct": 46.3,
+          "yPct": 40.5,
+          "xPx": 633,
+          "yPx": 427,
+          "dead": false,
+          "tag": "SPAN",
+          "label": "SPAN",
+          "task": null,
+          "ts": 1798691392417
+        },
+        {
+          "screen": "LK04.1",
+          "xPct": 4.5,
+          "yPct": 41.2,
+          "xPx": 61,
+          "yPx": 385,
+          "dead": false,
+          "tag": "SPAN",
+          "label": "Sebaran Negara",
+          "task": null,
+          "ts": 1798691395287
+        },
+        {
+          "screen": "LK05.1",
+          "xPct": 7,
+          "yPct": 65.3,
+          "xPx": 96,
+          "yPx": 462,
+          "dead": false,
+          "tag": "SPAN",
+          "label": "Partner Tanpa MoU",
+          "task": null,
+          "ts": 1798691402841
+        },
+        {
+          "screen": "LK06.1",
+          "xPct": 8.6,
+          "yPct": 56,
+          "xPx": 118,
+          "yPx": 381,
+          "dead": false,
+          "tag": "SPAN",
+          "label": "Sebaran Negara",
+          "task": null,
+          "ts": 1798691410016
+        },
+        {
+          "screen": "LK05.1",
+          "xPct": 94.8,
+          "yPct": 40.4,
+          "xPx": 1295,
+          "yPx": 286,
+          "dead": false,
+          "tag": "BUTTON",
+          "label": "Lihat Detail",
+          "task": null,
+          "ts": 1798691445738
+        },
+        {
+          "screen": "LK05.1",
+          "xPct": 97.6,
+          "yPct": 5.8,
+          "xPx": 1333,
+          "yPx": 41,
+          "dead": false,
+          "tag": "svg",
+          "label": "svg",
+          "task": null,
+          "ts": 1798691453670
+        },
+        {
+          "screen": "LK05.1",
+          "xPct": 8.4,
+          "yPct": 29.8,
+          "xPx": 115,
+          "yPx": 211,
+          "dead": false,
+          "tag": "SPAN",
+          "label": "Keaktifan Prodi",
+          "task": null,
+          "ts": 1798691477200
+        },
+        {
+          "screen": "LK01.1",
+          "xPct": 8.6,
+          "yPct": 26.7,
+          "xPx": 118,
+          "yPx": 249,
+          "dead": false,
+          "tag": "SPAN",
+          "label": "Aktivitas Partner",
+          "task": null,
+          "ts": 1798691484235
+        },
+        {
+          "screen": "LK02.1",
+          "xPct": 92.2,
+          "yPct": 54.3,
+          "xPx": 1259,
+          "yPx": 438,
+          "dead": false,
+          "tag": "BUTTON",
+          "label": "Lihat Detail",
+          "task": null,
+          "ts": 1798691495548
+        },
+        {
+          "screen": "LK02.1",
+          "xPct": 50.2,
+          "yPct": 58.7,
+          "xPx": 686,
+          "yPx": 473,
+          "dead": true,
+          "tag": "DIALOG",
+          "label": "Nanyang Technological University\n          Aktif",
+          "task": null,
+          "ts": 1798691497819
+        },
+        {
+          "screen": "LK02.1",
+          "xPct": 5.3,
+          "yPct": 41.2,
+          "xPx": 72,
+          "yPx": 332,
+          "dead": false,
+          "tag": "SPAN",
+          "label": "Keaktifan Prodi",
+          "task": null,
+          "ts": 1798691498793
+        },
+        {
+          "screen": "LK01.1",
+          "xPct": 91.6,
+          "yPct": 47.4,
+          "xPx": 1251,
+          "yPx": 443,
+          "dead": false,
+          "tag": "BUTTON",
+          "label": "Lihat Rincian",
+          "task": null,
+          "ts": 1798691501467
+        },
+        {
+          "screen": "LK01.1",
+          "xPct": 72,
+          "yPct": 51.3,
+          "xPx": 984,
+          "yPx": 479,
+          "dead": true,
+          "tag": "SPAN",
+          "label": "Universiti Malaya",
+          "task": null,
+          "ts": 1798691503965
+        },
+        {
+          "screen": "LK01.1",
+          "xPct": 68.9,
+          "yPct": 49.9,
+          "xPx": 941,
+          "yPx": 466,
+          "dead": false,
+          "tag": "A",
+          "label": "Outbound Student Exchange",
+          "task": null,
+          "ts": 1798691504791
+        },
+        {
+          "screen": "LK04.1",
+          "xPct": 51.2,
+          "yPct": 34.7,
+          "xPx": 700,
+          "yPx": 358,
+          "dead": true,
+          "tag": "DIALOG",
+          "label": "DETAIL KEGIATAN KERJA SAMA\n        Outbound Stud",
+          "task": null,
+          "ts": 1798691506928
+        },
+        {
+          "screen": "K01.1",
+          "xPct": 93.6,
+          "yPct": 41.1,
+          "xPx": 1279,
+          "yPx": 297,
+          "dead": false,
+          "tag": "BUTTON",
+          "label": "k01-lihat-detail-WU/NTU/2023/01",
+          "task": null,
+          "ts": 1798691542745
+        },
+        {
+          "screen": "K01.1",
+          "xPct": 88.8,
+          "yPct": 26.5,
+          "xPx": 1213,
+          "yPx": 191,
+          "dead": false,
+          "tag": "SPAN",
+          "label": "Lihat Profil Partner",
+          "task": null,
+          "ts": 1798691574897
+        }
+      ]
+    }
+  ]
+}

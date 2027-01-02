@@ -33,32 +33,32 @@
           </div>
         </header>
 
-        <!-- 3 KPI Stat Cards -->
+        <!-- 3 KPI Stat Cards (Interactive Quick-Filter) -->
         <section class="kpi-grid" aria-label="Ringkasan KPI Aktivitas Partner">
-          <article class="kpi-card">
-            <p class="kpi-card__label">TOTAL PARTNER</p>
-            <div class="kpi-card__metric">
+          <button type="button" class="kpi-card kpi-card--interactive kpi-card--active" data-kpi-status="" aria-pressed="true" data-track="lk02-kpi-all">
+            <span class="kpi-card__label">TOTAL PARTNER</span>
+            <span class="kpi-card__metric">
               <span class="kpi-card__value tabular-nums">24</span>
               <span class="kpi-card__unit">partner</span>
-            </div>
-            <p class="kpi-card__sub" id="lk02-kpi-sub">Institusi mitra terdaftar (T.A. 2026/2027)</p>
-          </article>
-          <article class="kpi-card">
-            <p class="kpi-card__label">PARTNER AKTIF</p>
-            <div class="kpi-card__metric">
+            </span>
+            <span class="kpi-card__sub" id="lk02-kpi-sub">Institusi mitra terdaftar (T.A. 2026/2027)</span>
+          </button>
+          <button type="button" class="kpi-card kpi-card--interactive" data-kpi-status="Aktif" aria-pressed="false" data-track="lk02-kpi-aktif">
+            <span class="kpi-card__label">PARTNER AKTIF</span>
+            <span class="kpi-card__metric">
               <span class="kpi-card__value tabular-nums">18</span>
               <span class="kpi-card__unit">partner</span>
-            </div>
-            <p class="kpi-card__sub">Memiliki ≥ 1 kegiatan Published</p>
-          </article>
-          <article class="kpi-card">
-            <p class="kpi-card__label">PARTNER TIDAK AKTIF</p>
-            <div class="kpi-card__metric">
+            </span>
+            <span class="kpi-card__sub">≥ 1 kegiatan Published · Klik untuk saring</span>
+          </button>
+          <button type="button" class="kpi-card kpi-card--interactive" data-kpi-status="Tidak Aktif" aria-pressed="false" data-track="lk02-kpi-nonaktif">
+            <span class="kpi-card__label">PARTNER TIDAK AKTIF</span>
+            <span class="kpi-card__metric">
               <span class="kpi-card__value tabular-nums">6</span>
               <span class="kpi-card__unit">partner</span>
-            </div>
-            <p class="kpi-card__sub">Belum ada kegiatan pada T.A. berjalan</p>
-          </article>
+            </span>
+            <span class="kpi-card__sub">0 kegiatan T.A. berjalan · Klik untuk saring</span>
+          </button>
         </section>
 
         <!-- Filter Bar -->

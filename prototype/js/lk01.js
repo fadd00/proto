@@ -58,6 +58,15 @@
       state.page = 1;
       render();
     });
+    document.querySelectorAll('[data-kpi-status]').forEach((card) => {
+      card.addEventListener('click', () => {
+        const next = card.dataset.kpiStatus;
+        state.status = state.status === next && next !== '' ? '' : next;
+        statusSel.value = state.status;
+        state.page = 1;
+        render();
+      });
+    });
     document.getElementById('lk01-reset').addEventListener('click', resetAll);
 
     function resetAll() {
@@ -96,18 +105,22 @@
       const rowsHtml =
         slice.length > 0
           ? slice
-              .map(
-                (a) => `
+              .map((a) => {
+                const partnerObj = WU_LK_DATA.PARTNERS.find((p) => p.nama === a.partner);
+                const partnerHtml = partnerObj
+                  ? `<a href="lk02.html?partner=${encodeURIComponent(partnerObj.id)}" class="cell-stack-sub cell-stack-link" data-track="lk01-drawer-partner-${partnerObj.id}">${WU_UI.escapeHtml(a.partner)}</a>`
+                  : `<span class="cell-stack-sub">${WU_UI.escapeHtml(a.partner)}</span>`;
+                return `
                 <tr>
                   <td>
                     <a href="lk04.html?kegiatan=${encodeURIComponent(a.id)}" class="cell-link-title">${WU_UI.escapeHtml(a.nama)}</a>
-                    <span class="cell-stack-sub">${WU_UI.escapeHtml(a.partner)}</span>
+                    ${partnerHtml}
                   </td>
                   <td class="data-table__muted-cell">${WU_UI.escapeHtml(a.jenis)}</td>
                   <td class="tabular-nums" style="white-space:nowrap;">${WU_UI.escapeHtml(a.tanggal)}</td>
                 </tr>
-              `
-              )
+              `;
+              })
               .join('')
           : '<tr><td colspan="3" class="data-table__muted-cell" style="text-align:center;padding:24px;">Belum ada kegiatan berstatus Published pada periode ini.</td></tr>';
 
@@ -165,6 +178,11 @@
     function render() {
       fakSel.classList.toggle('form-select--active', Boolean(state.fakultas));
       statusSel.classList.toggle('form-select--active', Boolean(state.status));
+      document.querySelectorAll('[data-kpi-status]').forEach((card) => {
+        const active = card.dataset.kpiStatus === state.status;
+        card.classList.toggle('kpi-card--active', active);
+        card.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
 
       const qLower = state.q.toLowerCase();
       const filtered = WU_LK_DATA.PRODI_LIST.filter((p) => {
